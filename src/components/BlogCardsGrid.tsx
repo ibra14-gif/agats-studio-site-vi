@@ -93,6 +93,7 @@ export function BlogCardsGrid({
               >
                 <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
                   <PlaceholderArtwork
+                    photo={post.photo}
                     palette={[post.palette[0], post.palette[1], "#F3F0EA"]}
                     sublabel={post.categories[0]}
                     variant="editorial"
@@ -156,6 +157,7 @@ export function BlogCardsGrid({
 
             <div className="arch-card-shape mt-6 aspect-[16/9] w-full overflow-hidden">
               <PlaceholderArtwork
+                photo={selectedPost.photo}
                 palette={[selectedPost.palette[0], selectedPost.palette[1], "#F3F0EA"]}
                 sublabel={selectedPost.categories[0]}
                 variant="editorial"

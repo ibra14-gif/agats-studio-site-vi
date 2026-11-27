@@ -226,6 +226,7 @@ export function FeaturedWorkSection() {
                       <div className="scallop-wide-mask relative aspect-[16/10] w-full overflow-hidden">
                         <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
                           <PlaceholderArtwork
+                            photo={project.photo}
                             palette={project.palette}
                             label={project.name}
                             sublabel={project.accentLabel}

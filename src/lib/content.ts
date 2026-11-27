@@ -13,6 +13,7 @@ export interface ProjectItem {
   summary: string;
   tags: string[];
   palette: [string, string, string];
+  photo?: string;
   accentLabel: string;
   metrics: { label: string; value: string }[];
 }
@@ -27,6 +28,7 @@ export interface BlogPost {
   date: string;
   readTime: string;
   palette: [string, string];
+  photo?: string;
 }
 
 export interface TestimonialItem {
@@ -43,6 +45,7 @@ export interface BondPillar {
   description: string;
   caption: string;
   palette: [string, string, string];
+  photo?: string;
 }
 
 export const SITE_BRAND = {
@@ -113,6 +116,7 @@ export const SERVICES: ServiceItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "client-one",
+    photo: "photo-1496181133206-80ce9b88a853",
     name: "CLIENT ONE",
     category: "Digital Presence",
     summary:
@@ -135,6 +139,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "client-two",
+    photo: "photo-1760180139823-527522243bae",
     name: "CLIENT TWO",
     category: "Creative Solutions",
     summary:
@@ -157,6 +162,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "client-three",
+    photo: "photo-1743228672550-8b8f22cf0031",
     name: "CLIENT THREE",
     category: "Performance & Growth",
     summary:
@@ -220,6 +226,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: "peak-season-starts-early",
+    photo: "photo-1551288049-bebda4e38f71",
     title: "Peak Season Starts in October: What Our Data Taught Us",
     excerpt:
       "Seasonal campaigns now stretch from early autumn through December. Seven lessons from our ad and analytics data, and how smarter attribution changes how teams read results.",
@@ -236,6 +243,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "transparent-ai-creative-guidelines",
+    photo: "photo-1677442136019-21780ecad995",
     title: "Navigating Transparent Creative Standards in Modern Marketing",
     excerpt:
       "Clear labeling and responsible workflows build lasting audience trust as synthetic media becomes part of everyday production pipelines.",
@@ -251,6 +259,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "inside-agats-leadership",
+    photo: "photo-1573496359142-b8d87734a5a2",
     title: "From First Brief to Agats Lead: Building a 15-Year Craft",
     excerpt:
       "Lessons in curiosity, resilience, and nurturing multidisciplinary teams that care deeply about both craft and outcomes.",
@@ -266,6 +275,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "organic-vs-paid-social",
+    photo: "photo-1724862936518-ae7fcfc052c1",
     title: "Organic Social vs. Paid Social: Stop Choosing Sides",
     excerpt:
       "Why the strongest brands treat community storytelling and paid amplification as two halves of the exact same engine.",
@@ -281,6 +291,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "century-of-marketing-craft",
+    photo: "photo-1505682634904-d7c8d95cdc50",
     title: "A Century of Change: How Storytelling Evolves Next",
     excerpt:
       "From print posters to interactive motion systems, the mediums keep shifting—yet human connection stays at the center.",
@@ -296,6 +307,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "bond-behind-brand-success",
+    photo: "photo-1522071820081-009f0129c71c",
     title: "Introducing Agats: The Bond Behind Brand Success",
     excerpt:
       "A closer look at why we unite strategy, design, motion, and performance under one roof for ambitious partners.",
@@ -311,6 +323,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "reciprocity-in-brand-design",
+    photo: "photo-1512909006721-3d6018887383",
     title: "Reciprocity in Marketing: Giving Value Before Asking",
     excerpt:
       "How generous experiences, useful content, and thoughtful micro-interactions earn lasting brand preference.",
@@ -326,6 +339,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "motion-systems-for-web-brands",
+    photo: "photo-1626785774625-ddcddc3445e9",
     title: "Motion Systems That Feel Effortless on Every Screen",
     excerpt:
       "Why disciplined timing curves and restrained scroll choreography outperform flashy effects every single time.",
@@ -341,6 +355,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "creative-testing-at-scale",
+    photo: "photo-1572044162444-ad60f128bdea",
     title: "Creative Testing at Scale Without Losing Brand Soul",
     excerpt:
       "Structuring modular ad concepts so performance data informs art direction instead of flattening it.",
@@ -356,6 +371,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: "building-brand-memory-structures",
+    photo: "photo-1763705857736-2b4f16a33758",
     title: "Distinctive Assets: How Audiences Remember You in Two Seconds",
     excerpt:
       "Color, silhouette, typography, and signature motion cues do the heavy lifting long before someone reads your tagline.",
@@ -374,6 +390,7 @@ export const BLOG_POSTS: BlogPost[] = [
 export const BOND_PILLARS: BondPillar[] = [
   {
     id: "curious",
+    photo: "photo-1762380137576-1c696108f6e9",
     title: "CURIOUS BE(E)INGS",
     description:
       "What connects us is curiosity. It keeps us moving, learning, and exploring fresh directions. We do our best work when we share, question, and build something meaningful together.",
@@ -382,6 +399,7 @@ export const BOND_PILLARS: BondPillar[] = [
   },
   {
     id: "diverse",
+    photo: "photo-1758691736975-9f7f643d178e",
     title: "DIVERSE BUNCH",
     description:
       "We are strategists, creatives, motion engineers, and analysts. Each of us brings a distinct perspective—listening closely so the strongest ideas surface as one.",
@@ -390,6 +408,7 @@ export const BOND_PILLARS: BondPillar[] = [
   },
   {
     id: "built",
+    photo: "photo-1669225313299-dcae29b817e8",
     title: "BUILT TO MATTER",
     description:
       "Everything we create has a purpose. From first concept to final interaction, we focus on work that moves the needle for brands, people, and craft alike.",
@@ -398,6 +417,7 @@ export const BOND_PILLARS: BondPillar[] = [
   },
   {
     id: "click",
+    photo: "photo-1752650735509-58f11eaa2e10",
     title: "TOGETHER, WE CLICK",
     description:
       "We care deeply about what we do and who we build with. Strong bonds make everything flow better—turning brave ideas into solutions that truly work.",

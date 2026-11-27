@@ -248,7 +248,13 @@ function buildArtworkDataUri(
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/** Unsplash dummy photo URL from a photo id ("photo-123-abc"). Swap for real assets later. */
+export function unsplashUrl(id: string, width = 1200) {
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
+}
+
 export function PlaceholderArtwork({
+  photo,
   palette = ["#E6EFEA", "#C4DDD1", "#0F7A55"],
   label,
   sublabel,
@@ -257,6 +263,7 @@ export function PlaceholderArtwork({
   lightText = false,
   className = "size-full",
 }: {
+  photo?: string;
   palette?: string[];
   label?: string;
   sublabel?: string;
@@ -266,7 +273,8 @@ export function PlaceholderArtwork({
   className?: string;
 }) {
   const [c1, c2 = "#C4DDD1", c3 = "#F3F0EA"] = palette;
-  const src = buildArtworkDataUri(c1, c2, c3, variant);
+  const src = photo ? unsplashUrl(photo) : buildArtworkDataUri(c1, c2, c3, variant);
+  const light = lightText || Boolean(photo); // labels sit on a darkened photo
 
   return (
     <div className={`relative overflow-hidden select-none ${className}`}>
@@ -274,7 +282,12 @@ export function PlaceholderArtwork({
         src={src}
         alt={label ? `${label} placeholder visual` : "Agats placeholder visual"}
         className="absolute inset-0 size-full object-cover"
+        loading="lazy"
       />
+
+      {photo && (label || sublabel) && (
+        <div className="pointer-events-none absolute inset-0 bg-[#1d2b25]/35" />
+      )}
 
       {duotoneOverlay && (
         <div
@@ -292,7 +305,7 @@ export function PlaceholderArtwork({
           {label && (
             <span
               className={`font-headline text-3xl tracking-wide md:text-5xl ${
-                lightText ? "text-[#f3f0ea] drop-shadow-xs" : "text-[#1d2b25]"
+                light ? "text-[#f3f0ea] drop-shadow-xs" : "text-[#1d2b25]"
               }`}
             >
               {label}
@@ -301,7 +314,7 @@ export function PlaceholderArtwork({
           {sublabel && (
             <span
               className={`mt-2 rounded-full px-3 py-1 text-xs font-medium tracking-wider uppercase ${
-                lightText
+                light
                   ? "bg-[#1d2b25]/55 text-[#f3f0ea]"
                   : "bg-[#f3f0ea]/80 text-[#1d2b25]"
               }`}

@@ -29,16 +29,16 @@ import { PricingSection } from "@/components/PricingSection";
 const HERO_LINES = ["GET TO", "KNOW US"];
 
 const CULTURE_CARDS = [
-  { id: "c1", label: "AGATS NOTES", sub: "MORNING STANDUP", palette: ["#E6EFEA", "#C4DDD1", "#0F7A55"] },
-  { id: "c2", label: "CRAFT ROOM", sub: "MOTION SPRINTS", palette: ["#FBE6EF", "#F5C6DA", "#FF9EC4"] },
-  { id: "c3", label: "DESIGN CRIT", sub: "WORKSHOP TABLE", palette: ["#E8EFEA", "#C7DCD0", "#1D2B25"] },
-  { id: "c4", label: "LAUNCH DAY", sub: "SHIPPING LIVE", palette: ["#F9E2EC", "#FF9EC4", "#0F7A55"] },
-  { id: "c5", label: "TYPE LAB", sub: "GRID STUDIES", palette: ["#F3F0EA", "#D5E2DB", "#0F7A55"] },
-  { id: "c6", label: "STORYBOARD", sub: "FRAME TIMING", palette: ["#F7E4EC", "#F2C4D8", "#1D2B25"] },
-  { id: "c7", label: "BRAND DESK", sub: "COLOR SYSTEMS", palette: ["#E3EDE8", "#BDD9CB", "#FF9EC4"] },
-  { id: "c8", label: "STRATEGY WALL", sub: "AUDIENCE MAP", palette: ["#EAF0EC", "#C9DBD1", "#0F7A55"] },
-  { id: "c9", label: "PROTOTYPE", sub: "INTERACTION QA", palette: ["#FBE6EF", "#F4C2D7", "#0F7A55"] },
-  { id: "c10", label: "AGATS HOUSE", sub: "TEAM RETRO", palette: ["#E6EFEA", "#C4DDD1", "#FF9EC4"] },
+  { id: "c1", photo: "photo-1582298538104-fe2e74c27f59", label: "AGATS NOTES", sub: "MORNING STANDUP", palette: ["#E6EFEA", "#C4DDD1", "#0F7A55"] },
+  { id: "c2", photo: "photo-1574717024653-61fd2cf4d44d", label: "CRAFT ROOM", sub: "MOTION SPRINTS", palette: ["#FBE6EF", "#F5C6DA", "#FF9EC4"] },
+  { id: "c3", photo: "photo-1574100004472-e536d3b6bacc", label: "DESIGN CRIT", sub: "WORKSHOP TABLE", palette: ["#E8EFEA", "#C7DCD0", "#1D2B25"] },
+  { id: "c4", photo: "photo-1758520144658-c87be518b87e", label: "LAUNCH DAY", sub: "SHIPPING LIVE", palette: ["#F9E2EC", "#FF9EC4", "#0F7A55"] },
+  { id: "c5", photo: "photo-1533226458520-6f71cffeaa6a", label: "TYPE LAB", sub: "GRID STUDIES", palette: ["#F3F0EA", "#D5E2DB", "#0F7A55"] },
+  { id: "c6", photo: "photo-1561123760-0b8467594a63", label: "STORYBOARD", sub: "FRAME TIMING", palette: ["#F7E4EC", "#F2C4D8", "#1D2B25"] },
+  { id: "c7", photo: "photo-1568808880686-d7f08f37ddfc", label: "BRAND DESK", sub: "COLOR SYSTEMS", palette: ["#E3EDE8", "#BDD9CB", "#FF9EC4"] },
+  { id: "c8", photo: "photo-1641355527446-232d7f1f2c10", label: "STRATEGY WALL", sub: "AUDIENCE MAP", palette: ["#EAF0EC", "#C9DBD1", "#0F7A55"] },
+  { id: "c9", photo: "photo-1790861878557-ceac982b7c4b", label: "PROTOTYPE", sub: "INTERACTION QA", palette: ["#FBE6EF", "#F4C2D7", "#0F7A55"] },
+  { id: "c10", photo: "photo-1601118964938-228a89955311", label: "AGATS HOUSE", sub: "TEAM RETRO", palette: ["#E6EFEA", "#C4DDD1", "#FF9EC4"] },
 ];
 
 const CULTURE_MARQUEE = [...CULTURE_CARDS, ...CULTURE_CARDS];
@@ -236,6 +236,7 @@ export default function AboutPage() {
                   }`}
                 >
                   <PlaceholderArtwork
+                    photo={card.photo}
                     palette={card.palette}
                     label={card.label}
                     sublabel={card.sub}

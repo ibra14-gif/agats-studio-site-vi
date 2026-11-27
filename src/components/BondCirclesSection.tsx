@@ -333,6 +333,7 @@ function BondCirclesSectionInner() {
                 className="scallop-mask absolute inset-0 size-full overflow-hidden bg-[#0f7a55] transition-opacity duration-500"
               >
                 <PlaceholderArtwork
+                  photo={pillar.photo}
                   palette={pillar.palette}
                   label={pillar.title}
                   sublabel={pillar.caption}

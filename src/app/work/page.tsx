@@ -80,6 +80,7 @@ export default function WorkPage() {
               <div className="scallop-wide-mask relative aspect-[16/10] w-full overflow-hidden">
                 <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
                   <PlaceholderArtwork
+                    photo={featured.photo}
                     palette={featured.palette}
                     label={featured.name}
                     sublabel={featured.accentLabel}
@@ -138,6 +139,7 @@ export default function WorkPage() {
                 <div className="scallop-wide-mask relative aspect-[16/10.5] w-full overflow-hidden md:aspect-[16/11.5]">
                   <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
                     <PlaceholderArtwork
+                      photo={project.photo}
                       palette={project.palette}
                       label={project.name}
                       sublabel={project.category}
@@ -184,6 +186,7 @@ export default function WorkPage() {
 
             <div className="scallop-wide-mask mt-5 aspect-[16/9] w-full overflow-hidden">
               <PlaceholderArtwork
+                photo={activeCase.photo}
                 palette={activeCase.palette}
                 label={activeCase.name}
                 sublabel={activeCase.accentLabel}

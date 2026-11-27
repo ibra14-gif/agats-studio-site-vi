@@ -54,6 +54,7 @@ export default function BlogPage() {
           >
             <div className="size-full transition-transform duration-500 ease-out group-hover:scale-105">
               <PlaceholderArtwork
+                photo={featuredPost.photo}
                 palette={[featuredPost.palette[0], featuredPost.palette[1], "#FF9EC4"]}
                 label="FEATURED"
                 sublabel={featuredPost.categories.join(" • ")}

@@ -309,6 +309,7 @@ export function PinnedOrangeStatements({
                   className="absolute inset-0 overflow-hidden rounded-[18px] shadow-xl will-change-transform"
                 >
                   <PlaceholderArtwork
+                    photo={slide.photo}
                     palette={slide.palette}
                     label={slide.title}
                     sublabel={slide.caption}
