@@ -3,7 +3,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   tags: string[];
-  motif: "quad-rings" | "tilted-loops" | "stacked-ovals";
+  motif: "boardwalk" | "spiral" | "shield";
 }
 
 export interface ProjectItem {
@@ -80,7 +80,7 @@ export const SERVICES: ServiceItem[] = [
       "Email marketing",
       "Web design & development",
     ],
-    motif: "quad-rings",
+    motif: "spiral",
   },
   {
     id: "creative-solutions",
@@ -94,7 +94,7 @@ export const SERVICES: ServiceItem[] = [
       "ATL & OOH campaigns",
       "Integrated campaigns",
     ],
-    motif: "tilted-loops",
+    motif: "shield",
   },
   {
     id: "digital-presence",
@@ -109,7 +109,7 @@ export const SERVICES: ServiceItem[] = [
       "Digital campaigns",
       "Online & offline activations",
     ],
-    motif: "stacked-ovals",
+    motif: "boardwalk",
   },
 ];
 

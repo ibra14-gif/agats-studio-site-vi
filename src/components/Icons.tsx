@@ -165,66 +165,66 @@ export function RatingBadgeSvg({ className = "size-36 md:size-44" }: { className
   );
 }
 
+/**
+ * Service illustrations drawn from Agats itself:
+ * - boardwalk: stilt house on a plank deck over the river ("kota di atas papan")
+ * - spiral: Asmat carving spiral growing outward
+ * - shield: Asmat shield with carved spirals, zigzag band, and chevrons
+ */
 export function ServiceSculpture({
   motif,
 }: {
-  motif: "quad-rings" | "tilted-loops" | "stacked-ovals";
+  motif: "boardwalk" | "spiral" | "shield";
 }) {
-  if (motif === "quad-rings") {
+  const svgClass = "h-auto w-56 text-[#0f7a55] md:w-72 lg:w-80";
+
+  if (motif === "spiral") {
     return (
-      <svg
-        viewBox="0 0 320 320"
-        className="h-auto w-56 text-[#0f7a55] md:w-72 lg:w-80"
-        fill="none"
-        aria-hidden="true"
-      >
-        <circle cx="88" cy="88" r="72" fill="currentColor" />
-        <circle cx="232" cy="88" r="52" stroke="currentColor" strokeWidth="40" />
-        <circle cx="88" cy="232" r="52" stroke="currentColor" strokeWidth="40" />
-        <circle cx="232" cy="232" r="72" fill="currentColor" />
-      </svg>
-    );
-  }
-  if (motif === "tilted-loops") {
-    return (
-      <svg
-        viewBox="0 0 340 300"
-        className="h-auto w-56 text-[#0f7a55] md:w-72 lg:w-80"
-        fill="none"
-        aria-hidden="true"
-      >
-        <rect
-          x="34"
-          y="42"
-          width="170"
-          height="170"
-          rx="85"
+      <svg viewBox="0 0 320 320" className={svgClass} fill="none" aria-hidden="true">
+        <path
+          d="M170 165 A22 22 0 0 0 126 165 A44 44 0 0 0 214 165 A66 66 0 0 0 82 165 A88 88 0 0 0 258 165 A110 110 0 0 0 38 165"
           stroke="currentColor"
-          strokeWidth="36"
-          transform="rotate(-14 119 127)"
+          strokeWidth="26"
+          strokeLinecap="round"
         />
-        <circle cx="222" cy="172" r="82" fill="currentColor" />
-        <circle cx="222" cy="172" r="28" fill="#f3f0ea" />
+        <circle cx="282" cy="62" r="18" fill="#ff9ec4" />
       </svg>
     );
   }
+
+  if (motif === "shield") {
+    return (
+      <svg viewBox="0 0 340 300" className={svgClass} fill="none" aria-hidden="true">
+        <path d="M110 30 Q170 6 230 30 L224 276 Q170 292 116 276 Z" fill="currentColor" />
+        <g stroke="#f3f0ea" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M137 84 A5 5 0 0 0 127 84 A10 10 0 0 0 147 84 A15 15 0 0 0 117 84 A20 20 0 0 0 157 84" />
+          <path d="M137 84 A5 5 0 0 0 127 84 A10 10 0 0 0 147 84 A15 15 0 0 0 117 84 A20 20 0 0 0 157 84" transform="translate(340 0) scale(-1 1)" />
+          <path d="M126 126 H214 M126 174 H214" />
+          <path d="M128 140 L142 160 L156 140 L170 160 L184 140 L198 160 L212 140" />
+          <path d="M140 252 L170 216 L200 252 M154 252 L170 234 L186 252" />
+        </g>
+        <circle cx="170" cy="44" r="8" fill="#ff9ec4" />
+      </svg>
+    );
+  }
+
   return (
-    <svg
-      viewBox="0 0 340 300"
-      className="h-auto w-56 text-[#0f7a55] md:w-72 lg:w-80"
-      fill="none"
-      aria-hidden="true"
-    >
-      <ellipse
-        cx="170"
-        cy="74"
-        rx="132"
-        ry="50"
-        stroke="currentColor"
-        strokeWidth="22"
-      />
-      <ellipse cx="170" cy="186" rx="138" ry="62" fill="currentColor" />
-      <ellipse cx="170" cy="186" rx="64" ry="22" fill="#f3f0ea" opacity="0.22" />
+    <svg viewBox="0 0 340 300" className={svgClass} fill="none" aria-hidden="true">
+      <circle cx="276" cy="58" r="20" fill="#ff9ec4" />
+      <path d="M100 110 L170 42 L240 110 Z" fill="currentColor" />
+      <rect x="116" y="104" width="108" height="64" fill="currentColor" />
+      <rect x="156" y="124" width="28" height="44" rx="14" fill="#f3f0ea" />
+      <rect x="54" y="166" width="232" height="20" rx="6" fill="currentColor" />
+      <g fill="currentColor">
+        <rect x="78" y="186" width="14" height="52" />
+        <rect x="128" y="186" width="14" height="52" />
+        <rect x="198" y="186" width="14" height="52" />
+        <rect x="248" y="186" width="14" height="52" />
+      </g>
+      <g stroke="currentColor" strokeWidth="12" strokeLinecap="round">
+        <path d="M40 246 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" />
+        <path d="M70 276 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0" />
+      </g>
     </svg>
   );
 }
