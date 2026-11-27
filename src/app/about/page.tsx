@@ -24,6 +24,7 @@ import { HeroMontageVideo } from "@/components/HeroMontageVideo";
 import { PinnedOrangeStatements } from "@/components/PinnedOrangeStatements";
 import { ClientsSection } from "@/components/ClientsSection";
 import { TransitionLink } from "@/components/PageTransition";
+import { PricingSection } from "@/components/PricingSection";
 
 const HERO_LINES = ["GET TO", "KNOW US"];
 
@@ -263,6 +264,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* SECTION 5: Pricing on Cream #F3F0EA */}
+      <PricingSection />
     </>
   );
 }

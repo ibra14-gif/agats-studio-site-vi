@@ -412,3 +412,80 @@ export const NAV_LINKS = [
   { label: "WORK", href: "/work/" },
   { label: "CONTACT", href: "/contact/" },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Pricing (About page). Prices are starting points in IDR; edit here. */
+/* ------------------------------------------------------------------ */
+export type PricingTone = "cream" | "emerald" | "pink";
+
+export type PricingPlan = {
+  id: string;
+  name: string;
+  forWho: string;
+  price: string;
+  priceNote: string;
+  timeline: string;
+  features: string[];
+  tone: PricingTone;
+  badge?: string;
+};
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: "starter",
+    name: "Starter",
+    forWho: "A sharp one-page landing for launches, events, and new businesses.",
+    price: "IDR 3.5M",
+    priceNote: "starting from",
+    timeline: "1–2 weeks",
+    tone: "cream",
+    features: [
+      "One-page responsive landing",
+      "Layout and copy direction",
+      "WhatsApp or contact form",
+      "Basic SEO and speed setup",
+      "1 revision round",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    forWho: "A full company website your team can update on its own.",
+    price: "IDR 8.5M",
+    priceNote: "starting from",
+    timeline: "3–5 weeks",
+    tone: "emerald",
+    badge: "Most loved",
+    features: [
+      "Up to 8 custom-designed pages",
+      "CMS so you can edit content",
+      "Motion and micro-interactions",
+      "SEO and analytics setup",
+      "3 revision rounds",
+      "1 month free maintenance",
+    ],
+  },
+  {
+    id: "signature",
+    name: "Signature",
+    forWho: "Custom web apps, online stores, and products built to scale.",
+    price: "IDR 25M",
+    priceNote: "starting from",
+    timeline: "6–12 weeks",
+    tone: "pink",
+    features: [
+      "UX research and clickable prototype",
+      "Custom web app or e-commerce",
+      "Payment, dashboard, and API integration",
+      "Performance and security hardening",
+      "3 months priority support",
+    ],
+  },
+];
+
+export const PRICING_ADDONS: { name: string; price: string }[] = [
+  { name: "Maintenance and updates", price: "IDR 750K / month" },
+  { name: "Brand identity kit", price: "IDR 3M" },
+  { name: "SEO content, 4 articles", price: "IDR 1.5M / month" },
+  { name: "Extra page", price: "IDR 750K" },
+];
