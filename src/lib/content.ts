@@ -342,7 +342,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Separately, the PDP Law also provides criminal sanctions: up to **5–6 years in prison** and/or fines of **Rp200–500 million** (latest figures under Law No. 1/2026). For corporations, fines can reach **10x** that amount.",
+        text: "Separately, the PDP Law also provides criminal sanctions. Under Articles 67–68 of Law No. 27/2022: unlawfully obtaining/collecting or using personal data — up to 5 years in prison and/or a fine of up to **Rp5 billion**; disclosing personal data — up to 4 years and/or a fine of up to **Rp4 billion**; falsifying personal data — up to 6 years and/or a fine of up to **Rp6 billion**. For corporations, fines can reach **10x** those maximums (Article 70).",
       },
       {
         type: "quote",
@@ -438,7 +438,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Terpisah dari itu, UU PDP juga mengenal sanksi pidana: hingga **5–6 tahun penjara** dan/atau denda **Rp200–500 juta** (angka terbaru berdasarkan UU No. 1/2026). Untuk korporasi, dendanya bisa mencapai **10x lipat**.",
+        text: "Terpisah dari itu, UU PDP juga mengenal sanksi pidana. Menurut Pasal 67–68 UU No. 27/2022: memperoleh/mengumpulkan atau menggunakan data pribadi secara melawan hukum — penjara paling lama 5 tahun dan/atau denda paling banyak **Rp5 miliar**; mengungkapkan data pribadi — penjara paling lama 4 tahun dan/atau denda paling banyak **Rp4 miliar**; memalsukan data pribadi — penjara paling lama 6 tahun dan/atau denda paling banyak **Rp6 miliar**. Untuk korporasi, dendanya bisa mencapai **10x lipat** dari maksimum tersebut (Pasal 70).",
       },
       {
         type: "quote",
