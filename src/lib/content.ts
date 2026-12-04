@@ -18,17 +18,32 @@ export interface ProjectItem {
   metrics: { label: string; value: string }[];
 }
 
+/* Structured article body: each block renders as one typographic unit on the
+   article page (/blog/[slug]). Paragraph and list text may use **bold** markup. */
+export type ArticleBlock =
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "quote"; text: string }
+  | { type: "callout"; text: string }
+  | { type: "stat"; value: string; label: string };
+
 export interface BlogPost {
   id: string;
+  slug: string;
   title: string;
   excerpt: string;
-  body: string[];
+  body: ArticleBlock[];
   type: string;
   categories: string[];
+  /** ISO date, e.g. "2026-12-04". Render with formatDateId(). */
   date: string;
   readTime: string;
+  readingMinutes: number;
+  author: string;
   palette: [string, string];
   photo?: string;
+  sources: string[];
 }
 
 export interface TestimonialItem {
@@ -46,6 +61,28 @@ export interface BondPillar {
   caption: string;
   palette: [string, string, string];
   photo?: string;
+}
+
+const MONTHS_ID = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember",
+];
+
+/** "2026-12-04" -> "4 Desember 2026". */
+export function formatDateId(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d || m < 1 || m > 12) return iso;
+  return `${d} ${MONTHS_ID[m - 1]} ${y}`;
 }
 
 export const SITE_BRAND = {
@@ -225,165 +262,476 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: "peak-season-starts-early",
+    id: "pp-33-2026-checklist-data-pribadi",
+    slug: "pp-33-2026-checklist-data-pribadi",
     photo: "photo-1551288049-bebda4e38f71",
-    title: "Peak Season Starts in October: What Our Data Taught Us",
+    title: "PP 33/2026 Berlaku 16 Januari 2027: Checklist Data Pribadi untuk Website Bisnis Kecil",
     excerpt:
-      "Seasonal campaigns now stretch from early autumn through December. Seven lessons from our ad and analytics data, and how smarter attribution changes how teams read results.",
+      "PP 33/2026 berlaku penuh 16 Januari 2027 — dan tidak ada pengecualian untuk usaha kecil. Tujuh hal yang bisa Anda bereskan sekarang, sebelum pengawasan benar-benar berjalan.",
     body: [
-      "Waiting until late November to warm up acquisition audiences means paying peak CPMs for cold traffic. Across multi-market retail accounts, early upper-funnel touchpoints in October consistently lowered blended CPA by more than a fifth.",
-      "High-intent shoppers research earlier, compare offers across channels, and convert faster when creative sequencing aligns with search and email reminders.",
-      "Build modular creative sprints six weeks ahead, lock measurement hygiene early, and reserve budget flexibility for breakout cohorts.",
+      {
+        type: "paragraph",
+        text: "Pernahkah Anda memeriksa data apa saja yang dikumpulkan website Anda? Nama dan nomor WhatsApp dari form kontak. Alamat dan nomor telepon dari halaman checkout. Alamat email dari pelanggan yang mendaftar newsletter. Semua itu adalah data pribadi — dan mulai **16 Januari 2027**, cara Anda mengumpulkannya diatur oleh hukum.",
+      },
+      {
+        type: "paragraph",
+        text: "Aturan itu bernama **PP Nomor 33 Tahun 2026**, peraturan pelaksana dari UU Pelindungan Data Pribadi (UU PDP No. 27/2022). PP ini ditetapkan dan diundangkan pada **16 Juli 2026**, dan berlaku penuh pada **16 Januari 2027**. Dari Desember 2026, waktu yang tersisa tinggal sekitar enam minggu. Sementara itu, hampir tidak ada konten yang membahas aturan ini untuk usaha kecil — padahal aturan ini menyentuh hampir semua website bisnis.",
+      },
+      {
+        type: "stat",
+        value: "16 Jan 2027",
+        label: "PP 33/2026 berlaku penuh — sekitar enam minggu dari Desember 2026",
+      },
+      {
+        type: "heading",
+        text: "\u201CUsaha saya kecil, masa iya kena aturan ini?\u201D",
+      },
+      {
+        type: "paragraph",
+        text: "Sayangnya, iya. Aturan ini tidak mengenal pengecualian untuk usaha kecil. Selama website Anda mengumpulkan data yang bisa mengidentifikasi seseorang — form kontak, checkout, pendaftaran newsletter — bisnis Anda berperan sebagai **Pengendali Data Pribadi**. Artinya, Anda bertanggung jawab atas data yang dikumpulkan, cara menyimpannya, dan apa yang terjadi kalau data itu bocor. Justru bisnis kecil yang paling rentan, karena biasanya tidak punya tim hukum dan tidak punya tim IT khusus keamanan.",
+      },
+      {
+        type: "heading",
+        text: "Apa sanksinya kalau tidak patuh?",
+      },
+      {
+        type: "paragraph",
+        text: "Sanksi administratifnya bertingkat: peringatan tertulis, penghentian sementara pemrosesan data, penghapusan atau pemusnahan data, dan denda administratif paling tinggi **2% dari pendapatan atau penerimaan tahunan** Anda.",
+      },
+      {
+        type: "paragraph",
+        text: "Terpisah dari itu, UU PDP juga mengenal sanksi pidana: hingga **5–6 tahun penjara** dan/atau denda **Rp200–500 juta** (angka terbaru berdasarkan UU No. 1/2026). Untuk korporasi, dendanya bisa mencapai **10x lipat**.",
+      },
+      {
+        type: "quote",
+        text: "Angka-angka ini bukan untuk menakut-nakuti. Tujuannya satu: aturan ini serius.",
+      },
+      {
+        type: "paragraph",
+        text: "Kabar baiknya, langkah dasar untuk patuh tidak serumit yang dibayangkan.",
+      },
+      {
+        type: "heading",
+        text: "Checklist: tujuh hal yang bisa Anda bereskan sekarang",
+      },
+      {
+        type: "paragraph",
+        text: "Berikut checklist praktisnya. Anda tidak harus menyelesaikan semuanya hari ini — tapi setiap poin yang dicentang adalah satu risiko yang berkurang.",
+      },
+      {
+        type: "list",
+        items: [
+          "**Pasang kebijakan privasi yang jujur.** Tulis dengan bahasa yang mudah dipahami: data apa yang Anda kumpulkan, untuk apa, berapa lama disimpan, dan kepada siapa data itu dibagikan — misalnya penyedia pembayaran atau jasa pengiriman. Tautkan dari footer website Anda, supaya mudah ditemukan siapa pun.",
+          "**Minta persetujuan yang sah.** Jangan mencentang kotak persetujuan secara otomatis untuk pelanggan; biarkan pelanggan sendiri yang mencentang — dan simpan bukti persetujuan itu. Untuk newsletter, gunakan double opt-in kalau bisa: pelanggan mengonfirmasi lewat email bahwa mereka memang mau menerima kabar dari Anda.",
+          "**Pasang banner cookie consent.** Kalau website Anda memakai cookie untuk analitik atau iklan, beri tahu pengunjung dan beri mereka pilihan. Ini sudah menjadi standar di banyak website, dan pengunjung makin terbiasa dengannya.",
+          "**Amankan website Anda.** Pakai HTTPS (sertifikat SSL), perbarui CMS, tema, dan plugin secara rutin, dan batasi siapa saja yang bisa masuk ke dashboard website Anda. Kebocoran data paling sering terjadi bukan karena serangan canggih, melainkan karena celah yang sudah lama dikenal tapi tidak pernah ditambal.",
+          "**Siapkan rencana kalau data bocor.** PP 33/2026 mewajibkan notifikasi kebocoran data paling lambat **3×24 jam** kepada subjek data dan kepada Lembaga. Tiga hari terdengar lama, tapi dalam praktiknya waktu itu habis dengan cepat kalau Anda tidak punya rencana: siapa yang dihubungi, apa yang disampaikan, dan bagaimana kebocoran itu dihentikan. Tulis rencana sederhana ini sekarang, saat keadaan masih tenang.",
+          "**Kenali istilah DPIA dan DPO.** DPIA (penilaian dampak) diwajibkan untuk pemrosesan data berisiko tinggi — misalnya kalau Anda memproses data dalam skala besar atau data sensitif. DPO (Data Protection Officer) wajib ditunjuk untuk jenis pemrosesan tertentu. Untuk kebanyakan bisnis kecil, keduanya mungkin belum wajib hari ini, tapi Anda perlu tahu kapan keduanya menjadi wajib seiring bisnis Anda tumbuh.",
+          "**Bereskan data yang sudah tidak perlu.** Jangan menyimpan data pelanggan selamanya \u201Cuntuk jaga-jaga\u201D. Hapus data yang masa simpannya sudah lewat. Semakin sedikit data yang Anda simpan, semakin kecil risiko Anda.",
+        ],
+      },
+      {
+        type: "stat",
+        value: "3×24 jam",
+        label: "batas waktu notifikasi kebocoran data kepada subjek data dan Lembaga",
+      },
+      {
+        type: "heading",
+        text: "Satu catatan penting soal waktu",
+      },
+      {
+        type: "paragraph",
+        text: "Lembaga Pelindungan Data Pribadi — lembaga yang akan mengawasi aturan ini — masih dalam proses pembentukan dan diperkirakan baru efektif sekitar **2028**. Naskah PP ini pun sempat belum tampil di situs JDIH pada awal September 2026.",
+      },
+      {
+        type: "paragraph",
+        text: "Tapi jangan jadikan itu alasan menunda. Aturannya sudah ditetapkan, tanggal berlakunya sudah jelas, dan kebiasaan baik soal data butuh waktu untuk dibangun. Bisnis yang mulai sekarang akan jauh lebih tenang saat pengawasan benar-benar berjalan.",
+      },
+      {
+        type: "heading",
+        text: "Mulai dari yang paling mudah",
+      },
+      {
+        type: "paragraph",
+        text: "Kalau tujuh poin di atas terasa banyak, mulai dari tiga yang paling berdampak: pasang kebijakan privasi, aktifkan HTTPS dan update rutin, dan bersihkan data yang sudah tidak perlu. Tiga langkah itu saja sudah menutup sebagian besar celah yang umum di website bisnis kecil.",
+      },
+      {
+        type: "paragraph",
+        text: "Dan kalau Anda merasa website Anda perlu ditinjau — dari kebijakan privasi sampai keamanan dasarnya — tim Agats bisa membantu memeriksanya. Bukan untuk menakut-nakuti, tapi supaya Anda masuk ke 2027 dengan tenang.",
+      },
+      {
+        type: "callout",
+        text: "Disclaimer: Artikel ini disusun sebagai informasi umum dan bukan nasihat hukum. Aturan pelindungan data pribadi terus berkembang; untuk keputusan yang menyangkut bisnis Anda secara spesifik, konsultasikan dengan penasihat hukum.",
+      },
     ],
-    type: "Blog",
-    categories: ["Digital Advertising", "AI"],
-    date: "Oct 2026",
-    readTime: "5 min read",
+    type: "Journal",
+    categories: ["Bisnis"],
+    date: "2026-12-04",
+    readTime: "5 menit baca",
+    readingMinutes: 5,
+    author: "Ibrahim",
     palette: ["#B8DFCE", "#FF9EC4"],
+    sources: [
+      "https://cloudku.id/blog/pp-33-2026-pelindungan-data-pribadi-panduan-umkm/",
+      "https://maxgrup.co.id/artikel/pp-33-tahun-2026-checklist-website-bisnis",
+      "https://verihubs.com/blog/uu-perlindungan-data-pribadi",
+      "https://aa-lawoffice.com/pp-33-tahun-2026-uu-pdp-kepatuhan-perusahaan/",
+    ],
   },
   {
-    id: "transparent-ai-creative-guidelines",
+    id: "92-persen-umkm-insiden-siber",
+    slug: "92-persen-umkm-insiden-siber",
     photo: "photo-1677442136019-21780ecad995",
-    title: "Navigating Transparent Creative Standards in Modern Marketing",
+    title: "92% UMKM Indonesia Sudah Kena Insiden Siber: Ancaman yang Tidak Lagi Menunggu Korporasi Besar",
     excerpt:
-      "Clear labeling and responsible workflows build lasting audience trust as synthetic media becomes part of everyday production pipelines.",
+      "92% perusahaan kecil-menengah di Indonesia mengalami minimal satu insiden siber dalam 12 bulan terakhir. Lima langkah dasar yang menutup sebagian besar celah — tanpa membeli sistem mahal.",
     body: [
-      "Audience trust is earned through clarity. Teams that establish transparent creative disclosure rules early avoid last-minute compliance bottlenecks.",
-      "Documenting where assistive tools accelerate ideation versus where human art direction leads keeps brand voices distinctive and unmistakable.",
+      {
+        type: "paragraph",
+        text: "Kalau ada yang bertanya siapa target peretas di Indonesia, jawaban yang jujur mungkin mengejutkan: bukan perusahaan besar. Survei Kaspersky terhadap 1.800 pengambil keputusan TI dan keamanan di 18 negara menemukan bahwa **92% perusahaan kecil-menengah di Indonesia mengalami minimal satu insiden siber dalam 12 bulan terakhir**. Angkanya di atas rata-rata global 86% — dan tertinggi ketiga di Asia Pasifik, setelah Vietnam (97%) dan Malaysia (95%). Temuan ini dipublikasikan Periskop pada 14 September 2026.",
+      },
+      {
+        type: "paragraph",
+        text: "Dengan kata lain, kalau Anda pemilik usaha kecil dan merasa belum pernah kena serangan siber, kemungkinan besar Anda termasuk minoritas yang beruntung — atau Anda hanya belum menyadarinya.",
+      },
+      {
+        type: "stat",
+        value: "92%",
+        label: "UMKM Indonesia yang mengalami minimal satu insiden siber dalam 12 bulan terakhir (Kaspersky)",
+      },
+      {
+        type: "heading",
+        text: "Mitos paling berbahaya: \u201CUsaha saya terlalu kecil untuk diretas\u201D",
+      },
+      {
+        type: "paragraph",
+        text: "Inilah mitos yang paling sering kami dengar dari pemilik usaha. Logikanya masuk akal di permukaan: kenapa peretas mengincar toko kecil, kalau ada bank dan perusahaan besar yang datanya lebih berharga?",
+      },
+      {
+        type: "paragraph",
+        text: "Jawabannya sederhana: karena toko kecil lebih mudah ditembus. Data pelanggan, akses rekening, dan akun marketplace Anda tetap berharga — dan pertahanan Anda jauh lebih lemah daripada perusahaan besar.",
+      },
+      {
+        type: "quote",
+        text: "Peretas tidak memilih target berdasarkan ukuran usaha; mereka memilih target berdasarkan seberapa mudah target itu dibobol.",
+      },
+      {
+        type: "heading",
+        text: "Serangannya tidak canggih — justru itu masalahnya",
+      },
+      {
+        type: "paragraph",
+        text: "Lihat jenis insiden yang paling sering menimpa UMKM Indonesia: eksploitasi celah software **20%**, phishing **19%**, dan malware massal **18%**. Sementara serangan zero-day — celah yang belum dikenal siapa pun dan butuh keahlian tinggi — hanya **6%**.",
+      },
+      {
+        type: "paragraph",
+        text: "Artinya, UMKM tumbang bukan karena serangan canggih yang mustahil dicegah. Mereka tumbang karena celah yang sudah dikenal: software yang tidak pernah diperbarui, karyawan yang mengklik tautan phishing, dan file berbahaya yang diunduh tanpa curiga. Semua itu bisa dicegah dengan langkah dasar.",
+      },
+      {
+        type: "paragraph",
+        text: "Ransomware juga naik dengan cepat. Pada kuartal pertama 2026, **4,01% UMKM Indonesia menjadi target ransomware**, naik dari 2,83% pada kuartal pertama 2025 — dan di atas rata-rata Asia Tenggara 3,51%. Laporan Verizon DBIR 2025 mencatat ransomware muncul di **88% pelanggaran data UKM**, berbanding 39% di organisasi besar. Sekali file Anda terkunci ransomware, pilihan Anda tinggal dua: membayar tebusan tanpa jaminan file kembali, atau kehilangan data itu selamanya.",
+      },
+      {
+        type: "heading",
+        text: "Faktor manusia adalah celah terbesar",
+      },
+      {
+        type: "paragraph",
+        text: "Sebanyak **26% responden** dalam survei Kaspersky menyebut rendahnya kesadaran keamanan pekerja non-TI sebagai risiko terbesar. Ini masuk akal: keamanan siber sebuah usaha sering kali hanya sekuat orang yang paling tidak waspada di tim itu.",
+      },
+      {
+        type: "paragraph",
+        text: "Modusnya pun makin licik. Serangan malware yang menyamar sebagai lima layanan AI populer melonjak sekitar **5x lipat** — tercatat **33.352 serangan pada Januari–April 2026** dibanding periode sebelumnya. Karyawan yang mencari tools AI gratis untuk membantu pekerjaannya bisa tanpa sadar mengunduh malware ke komputer kantor.",
+      },
+      {
+        type: "heading",
+        text: "Kabar baiknya: kesadaran sudah naik",
+      },
+      {
+        type: "paragraph",
+        text: "Ada sisi positif dari data yang sama: **78% UMKM Indonesia sudah menaikkan anggaran keamanan siber tahun ini**. Artinya, pemilik usaha mulai sadar — dan Anda tidak sendirian kalau memutuskan untuk mulai berbenah sekarang.",
+      },
+      {
+        type: "heading",
+        text: "Checklist keamanan murah untuk usaha kecil",
+      },
+      {
+        type: "paragraph",
+        text: "Anda tidak perlu membeli sistem mahal. Lima langkah dasar ini menutup sebagian besar celah yang menyerang UMKM:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Aktifkan autentikasi dua faktor (2FA) di semua akun penting.** Email, marketplace, mobile banking, dan media sosial bisnis. Ini satu langkah yang paling besar dampaknya, dan gratis.",
+          "**Perbarui semuanya.** Software kasir, plugin website, tema, dan aplikasi di HP. Sebagian besar celah software yang dieksploitasi itu sudah ada tambalannya — tinggal dipasang.",
+          "**Pakai password yang berbeda-beda, dan simpan di password manager.** Satu password untuk semua akun berarti satu kebocoran membuka semua pintu Anda.",
+          "**Curigai pesan yang mendesak.** Phishing hampir selalu memakai rasa genting: \u201Cakun Anda akan ditutup\u201D, \u201Csegera verifikasi\u201D, \u201Cada paket tertahan\u201D. Kalau ragu, jangan klik tautannya — buka aplikasi resminya dan periksa dari sana.",
+          "**Cadangkan data penting secara berkala.** Daftar pelanggan, pembukuan, dan stok. Backup adalah penyelamat terakhir saat ransomware menyerang, dan biayanya bisa gratis sampai minimal dengan hard disk eksternal dan penyimpanan cloud.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Keamanan adalah kebiasaan, bukan proyek",
+      },
+      {
+        type: "paragraph",
+        text: "Keamanan siber bukan sesuatu yang Anda kerjakan sekali lalu selesai. Ini kebiasaan: update rutin, 2FA yang menyala, dan tim yang tahu cara mengenali pesan mencurigakan.",
+      },
+      {
+        type: "paragraph",
+        text: "Dan kalau Anda ingin memastikan website bisnis Anda tidak menjadi pintu masuk serangan — dari plugin yang kedaluwarsa sampai form yang tidak aman — tim Agats bisa membantu memeriksanya. Lebih baik menambal celah hari ini, daripada menjelaskan kepada pelanggan kenapa data mereka bocor besok.",
+      },
     ],
-    type: "Blog",
-    categories: ["Marketing", "AI"],
-    date: "Sep 2026",
-    readTime: "4 min read",
+    type: "Journal",
+    categories: ["IT"],
+    date: "2026-12-04",
+    readTime: "4 menit baca",
+    readingMinutes: 4,
+    author: "Ibrahim",
     palette: ["#F9C5DA", "#A8D5C2"],
-  },
-  {
-    id: "inside-agats-leadership",
-    photo: "photo-1573496359142-b8d87734a5a2",
-    title: "From First Brief to Agats Lead: Building a 15-Year Craft",
-    excerpt:
-      "Lessons in curiosity, resilience, and nurturing multidisciplinary teams that care deeply about both craft and outcomes.",
-    body: [
-      "Great agencies are rarely built overnight. They grow out of hundreds of honest client conversations, brave creative pivots, and a culture where junior voices are heard in the room.",
-      "When strategists, motion designers, and media buyers share one table from day one, ideas stay cohesive from pitch deck to live launch.",
+    sources: [
+      "https://periskop.id/bisnis/20260914/survei-92-umkm-indonesia-alami-insiden-siber-celah-software-jadi-ancaman-utama",
+      "https://nex.co.id/ransomware-2026-umkm-perusahaan-indonesia/",
+      "https://www.bikin.studio/id/case-study/mitos-keamanan-siber-umkm",
     ],
-    type: "Blog",
-    categories: ["Marketing"],
-    date: "Aug 2026",
-    readTime: "6 min read",
-    palette: ["#C8E4D7", "#FFB6D3"],
   },
   {
-    id: "organic-vs-paid-social",
-    photo: "photo-1724862936518-ae7fcfc052c1",
-    title: "Organic Social vs. Paid Social: Stop Choosing Sides",
-    excerpt:
-      "Why the strongest brands treat community storytelling and paid amplification as two halves of the exact same engine.",
-    body: [
-      "Organic content reveals what resonates naturally with your audience; paid media turns those proven narratives into predictable reach.",
-      "Testing hooks organically before scaling spend cuts creative waste and keeps feeds feeling human instead of transactional.",
-    ],
-    type: "Blog",
-    categories: ["Social Media", "Digital Advertising"],
-    date: "Jul 2026",
-    readTime: "4 min read",
-    palette: ["#F7D1E1", "#8AC9AE"],
-  },
-  {
-    id: "century-of-marketing-craft",
-    photo: "photo-1505682634904-d7c8d95cdc50",
-    title: "A Century of Change: How Storytelling Evolves Next",
-    excerpt:
-      "From print posters to interactive motion systems, the mediums keep shifting—yet human connection stays at the center.",
-    body: [
-      "Every generation of tools promised to automate persuasion, yet the work people remember still hinges on empathy, timing, and distinct visual rhythm.",
-      "The next chapter belongs to teams fluent in both kinetic design craft and real-time behavioral signals.",
-    ],
-    type: "Blog",
-    categories: ["Marketing"],
-    date: "Jun 2026",
-    readTime: "5 min read",
-    palette: ["#A8D5C2", "#FF9EC4"],
-  },
-  {
-    id: "bond-behind-brand-success",
-    photo: "photo-1522071820081-009f0129c71c",
-    title: "Introducing Agats: The Bond Behind Brand Success",
-    excerpt:
-      "A closer look at why we unite strategy, design, motion, and performance under one roof for ambitious partners.",
-    body: [
-      "Siloed agencies create fragmented brand experiences. We built Agats so research, identity, motion, and growth speak the same language.",
-      "Every engagement starts with listening closely and ends with work that moves both culture and business metrics.",
-    ],
-    type: "Blog",
-    categories: ["Marketing"],
-    date: "May 2026",
-    readTime: "3 min read",
-    palette: ["#FBC9DD", "#B8DFCE"],
-  },
-  {
-    id: "reciprocity-in-brand-design",
-    photo: "photo-1512909006721-3d6018887383",
-    title: "Reciprocity in Marketing: Giving Value Before Asking",
-    excerpt:
-      "How generous experiences, useful content, and thoughtful micro-interactions earn lasting brand preference.",
-    body: [
-      "When a brand teaches, entertains, or simplifies someone's day without demanding immediate conversion, audiences remember how it felt.",
-      "Generosity compounds over time into higher organic recall and stronger customer advocacy.",
-    ],
-    type: "Blog",
-    categories: ["Marketing", "Social Media"],
-    date: "Apr 2026",
-    readTime: "4 min read",
-    palette: ["#DCECE4", "#FF9EC4"],
-  },
-  {
-    id: "motion-systems-for-web-brands",
+    id: "ai-bikin-website-gunanya-developer",
+    slug: "ai-bikin-website-gunanya-developer",
     photo: "photo-1626785774625-ddcddc3445e9",
-    title: "Motion Systems That Feel Effortless on Every Screen",
+    title: "AI Bisa Bikin Website dalam Hitungan Menit — Lalu Apa Gunanya Developer?",
     excerpt:
-      "Why disciplined timing curves and restrained scroll choreography outperform flashy effects every single time.",
+      "AI bisa membuat website dalam hitungan menit — tapi integrasi, keamanan, dan akuntabilitas tetap butuh developer. Apa artinya untuk pemilik usaha?",
     body: [
-      "Good motion guides attention without calling attention to itself. Centralizing durations, easings, and staggers keeps an entire product feeling cohesive.",
-      "Always pair scroll choreography with reduced-motion fallbacks so every visitor gets a smooth, legible experience.",
+      {
+        type: "paragraph",
+        text: "Pada 26 Juli 2026, akun OpenAI di Threads memamerkan demo dengan klaim sederhana: \u201Cnow anyone can build a website\u201D — sekarang siapa pun bisa membuat website. Utas itu mendapat 220 likes dan 25 komentar, dan komentarnya terbelah dua: ada yang penasaran, ada yang skeptis.",
+      },
+      {
+        type: "paragraph",
+        text: "Beberapa bulan kemudian, pada 16 November 2026, GoDaddy mendemonstrasikan Airo AI Builder di Threads: sebuah website kedai kopi lengkap — logo, menu, fitur order-ahead, lalu diubah menjadi PWA — dibuat hanya dari deskripsi teks, tanpa menulis satu baris kode pun.",
+      },
+      {
+        type: "paragraph",
+        text: "Jadi pertanyaannya wajar: kalau AI bisa membuat website dalam hitungan menit, apa gunanya developer? Dan kalau Anda pemilik usaha, kenapa masih perlu membayar jasa pembuatan website?",
+      },
+      {
+        type: "paragraph",
+        text: "Jawabannya lebih bernuansa daripada yang terlihat di demo.",
+      },
+      {
+        type: "heading",
+        text: "Yang AI sudah bisa: draf dan prototipe",
+      },
+      {
+        type: "paragraph",
+        text: "Tidak perlu berpura-pura: AI memang sudah sangat bagus untuk titik awal. Anda bisa mendapatkan draf website dalam hitungan menit, mencoba beberapa arah desain, dan melihat gambaran kasar sebelum memutuskan. Untuk kebutuhan paling sederhana — halaman pengumuman, profil singkat, landing page sekali pakai — hasil AI sering kali sudah cukup.",
+      },
+      {
+        type: "paragraph",
+        text: "Di sinilah letak pergeserannya: pekerjaan developer bukan lagi dimulai dari layar kosong. Titik awalnya sudah ada. Yang berubah adalah apa yang terjadi setelahnya.",
+      },
+      {
+        type: "heading",
+        text: "Yang AI belum bisa: integrasi dan akuntabilitas",
+      },
+      {
+        type: "paragraph",
+        text: "Komentar skeptis di utas OpenAI itu menyentuh persoalan yang nyata: integrasi CRM, pembayaran, dan workflow tetap menjadi tantangan. Website bisnis bukan sekadar tampilan — ia harus terhubung dengan sistem pembayaran, mencatat pesanan dengan benar, mengirim notifikasi ke WhatsApp, dan menyimpan data pelanggan dengan aman. Di sinilah demo yang mulus sering kali berhenti, dan pekerjaan yang sesungguhnya dimulai.",
+      },
+      {
+        type: "paragraph",
+        text: "Kualitas kode hasil AI juga bermasalah. Studi Purdue menemukan **52% jawaban pemrograman AI mengandung ketidakakuratan**. Data Snyk 2026 mencatat **40% lebih kode hasil AI mengandung setidaknya satu kerentanan kritis**. AI memang menghasilkan kode **55% lebih cepat** — tapi code churn, alias kode yang harus ditulis ulang atau diperbaiki, naik **41%**. Cepat menulis, cepat pula memperbaikinya.",
+      },
+      {
+        type: "quote",
+        text: "Singkatnya: AI membuat kode lebih cepat, tapi tidak membuat kode itu benar, aman, atau cocok dengan kebutuhan bisnis Anda.",
+      },
+      {
+        type: "stat",
+        value: "40%+",
+        label: "kode hasil AI yang mengandung setidaknya satu kerentanan kritis (Snyk 2026)",
+      },
+      {
+        type: "heading",
+        text: "Developer sendiri pun memakai AI — dengan curiga",
+      },
+      {
+        type: "paragraph",
+        text: "Yang menarik, developer bukan kelompok yang menolak AI. Stack Overflow Developer Survey 2025 yang melibatkan **49.000 lebih developer** mencatat **84% memakai atau berencana memakai AI tools**, naik dari 76% pada survei sebelumnya. AI sudah menjadi bagian dari cara developer bekerja.",
+      },
+      {
+        type: "paragraph",
+        text: "Tapi angka berikutnya yang penting: hanya **33% yang percaya pada akurasi output AI**, dan **46% aktif tidak percaya**. Developer memakai AI seperti memakai asisten magang yang cepat tapi ceroboh: hasilnya selalu diperiksa, diuji, dan diperbaiki sebelum dipakai. Kepercayaan tidak diberikan cuma-cuma — ia diperoleh lewat verifikasi.",
+      },
+      {
+        type: "paragraph",
+        text: "Inilah perbedaan mendasar antara \u201Cwebsite jadi\u201D dan \u201Cwebsite yang bisa diandalkan\u201D. Yang pertama bisa dibuat AI dalam hitungan menit. Yang kedua butuh seseorang yang memeriksa, menguji, dan bertanggung jawab atas hasilnya.",
+      },
+      {
+        type: "heading",
+        text: "Apakah pekerjaan developer akan hilang?",
+      },
+      {
+        type: "paragraph",
+        text: "Data pasar kerja tidak mendukung ketakutan itu. Biro Statistik Tenaga Kerja AS (BLS) memproyeksikan pekerjaan web developer dan desainer digital tumbuh **7% pada periode 2024–2034**, dengan sekitar **14.500 lowongan per tahun**. Pekerjaannya tidak menghilang — pekerjaannya berubah.",
+      },
+      {
+        type: "paragraph",
+        text: "Peran developer bergeser dari \u201Cmenulis kode dari nol\u201D menjadi \u201Cmerancang, mengintegrasikan, mengamankan, dan mempertanggungjawabkan\u201D. Sama seperti kalkulator tidak menghilangkan akuntan, AI tidak menghilangkan developer — ia menghilangkan bagian pekerjaan yang paling mekanis, dan menyisakan bagian yang paling membutuhkan penilaian manusia.",
+      },
+      {
+        type: "heading",
+        text: "Jadi, apa artinya untuk Anda sebagai pemilik usaha?",
+      },
+      {
+        type: "paragraph",
+        text: "Kalau Anda tergoda mencoba AI website builder, silakan — itu cara yang bagus untuk memvisualisasikan ide Anda. Tapi sebelum website itu menerima pembayaran pelanggan, menyimpan data mereka, dan mewakili bisnis Anda di depan publik, ada tiga pertanyaan yang perlu dijawab: apakah keamanannya sudah diperiksa? Apakah integrasinya benar-benar bekerja? Dan kalau ada yang rusak, siapa yang bertanggung jawab memperbaikinya?",
+      },
+      {
+        type: "paragraph",
+        text: "Sebelum memutuskan, ada satu cara sederhana untuk membedakan penyedia jasa yang serius dan yang sekadar mengandalkan AI: tanyakan bagaimana mereka menguji website sebelum diserahkan, bagaimana mereka menangani pembayaran dan data pelanggan, dan apa yang terjadi kalau ada yang rusak setelah website berjalan. Jawaban atas tiga pertanyaan itu jauh lebih penting daripada seberapa cepat website Anda selesai dibuat.",
+      },
+      {
+        type: "paragraph",
+        text: "Di Agats, kami memakai AI untuk mempercepat pekerjaan — membuat draf lebih cepat, mencoba variasi desain lebih banyak, dan mengotomasi hal-hal repetitif. Tapi setiap website yang kami serahkan tetap diperiksa, diuji, dan dijamin oleh manusia. Karena website Anda bukan sekadar tampilan; ia adalah bagian dari bisnis Anda. Dan bisnis Anda layak mendapatkan lebih dari sekadar draf.",
+      },
     ],
-    type: "Blog",
-    categories: ["Marketing", "AI"],
-    date: "Mar 2026",
-    readTime: "5 min read",
+    type: "Journal",
+    categories: ["Developer"],
+    date: "2026-12-04",
+    readTime: "4 menit baca",
+    readingMinutes: 4,
+    author: "Ibrahim",
     palette: ["#A8D5C2", "#FF9EC4"],
+    sources: [
+      "https://www.threads.com/@openai/post/DbQqibvG9VN",
+      "https://www.threads.com/@godaddy/post/Dfzkwa5Bknu",
+      "https://websitesetup.org/will-ai-replace-web-developers/",
+      "https://elementor.com/blog/will-ai-replace-web-developers/",
+    ],
   },
   {
-    id: "creative-testing-at-scale",
-    photo: "photo-1572044162444-ad60f128bdea",
-    title: "Creative Testing at Scale Without Losing Brand Soul",
+    id: "geo-direkomendasikan-chatgpt",
+    slug: "geo-direkomendasikan-chatgpt",
+    photo: "photo-1505682634904-d7c8d95cdc50",
+    title: "GEO: Cara Agar Bisnismu Direkomendasikan ChatGPT & AI Overviews",
     excerpt:
-      "Structuring modular ad concepts so performance data informs art direction instead of flattening it.",
+      "Pelanggan Anda berikutnya bertanya ke ChatGPT, bukan ke Google. Cara agar bisnismu direkomendasikan AI — dan lima langkah awal yang bisa dikerjakan minggu ini.",
     body: [
-      "High-performing campaigns test bold hooks and fresh visual angles—not tiny button color tweaks.",
-      "When media buyers and art directors review weekly signal decks together, creative quality compounds fast.",
+      {
+        type: "paragraph",
+        text: "Coba bayangkan pelanggan Anda berikutnya. Ia tidak membuka Google dan mengetik kata kunci. Ia membuka ChatGPT dan bertanya, \u201CRekomendasikan jasa fotografer pernikahan di Jogja yang bagus dan terjangkau.\u201D Atau, \u201CKopi susu gula aren terenak di Sleman, di mana?\u201D",
+      },
+      {
+        type: "paragraph",
+        text: "Kalau bisnis Anda tidak muncul di jawaban itu, Anda tidak terlihat. Bukan karena bisnis Anda buruk — tapi karena Anda tidak bisa dikutip oleh AI.",
+      },
+      {
+        type: "paragraph",
+        text: "Inilah pergeseran besar yang sedang terjadi dalam cara orang menemukan bisnis. Dulu, pertarungannya adalah ranking Google. Sekarang, ada pertarungan baru: menjadi jawaban yang direkomendasikan AI. Praktiknya punya nama: **GEO, Generative Engine Optimization**.",
+      },
+      {
+        type: "heading",
+        text: "Dari ranking ke rekomendasi",
+      },
+      {
+        type: "paragraph",
+        text: "Istilah GEO berasal dari paper Princeton dan IIT Delhi yang terbit pada November 2023 dan dipresentasikan di KDD 2024. Peneliti menguji berbagai metode pada benchmark sekitar **10.000 query**, dan hasilnya: metode GEO dapat meningkatkan visibilitas di jawaban generatif hingga **40%**. Salah satu metode paling efektif ternyata sederhana — menambahkan kutipan, statistik, dan sitasi ke dalam konten.",
+      },
+      {
+        type: "stat",
+        value: "+40%",
+        label: "peningkatan visibilitas di jawaban generatif dengan metode GEO",
+      },
+      {
+        type: "paragraph",
+        text: "Pergeseran perilaku pencariannya nyata. Gartner memproyeksikan volume query search tradisional turun sekitar **25% pada akhir 2026**. Google kini menampilkan AI Overviews pada sekitar **1 dari 5 pencarian** — dan saat ada ringkasan AI di layar, pengguna hanya mengklik ke hasil biasa sekitar **8%**, berbanding **15%** saat tidak ada ringkasan. Dengan kata lain, semakin banyak pencarian yang selesai di dalam jawaban AI, tanpa pernah mengunjungi website mana pun.",
+      },
+      {
+        type: "heading",
+        text: "Ini justru peluang untuk bisnis kecil",
+      },
+      {
+        type: "paragraph",
+        text: "Kabar baiknya, pergeseran ini tidak selalu merugikan bisnis kecil. Referral dari AI ke website bisnis kecil melonjak **123% pada 2025**. AI tidak selalu memilih merek terbesar — ia memilih sumber yang paling bisa dikutip.",
+      },
+      {
+        type: "paragraph",
+        text: "Cara masing-masing mesin AI mengutip pun berbeda-beda, dan ini penting untuk strategi Anda. ChatGPT cenderung mengutip Wikipedia dan sumber ensiklopedis, sekitar **7 sumber per jawaban**. Perplexity mengutip hingga **16 sumber** dan sangat bias ke konten segar — konten yang diterbitkan kurang dari **30 hari** punya peluang jauh lebih besar dikutip. Sementara Google AI Overviews bertumpu pada indeks Search-nya sendiri, jadi apa yang sudah bagus di Google Search punya modal awal yang kuat di AI Overviews.",
+      },
+      {
+        type: "paragraph",
+        text: "Artinya, bisnis kecil yang aktif memperbarui kontennya punya peluang nyata untuk muncul — bahkan melawan kompetitor yang lebih besar tapi jarang memperbarui website mereka.",
+      },
+      {
+        type: "heading",
+        text: "Apa yang sebenarnya perlu dilakukan?",
+      },
+      {
+        type: "paragraph",
+        text: "Google sendiri menyatakan bahwa optimasi untuk AI pada dasarnya tetap SEO. Anda **tidak perlu schema khusus atau file llms.txt** untuk bisa dikutip AI. Yang membedakan adalah empat hal berikut:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Punya data dan pendapat orisinal.** Konten yang hanya mengulang apa yang sudah ditulis seratus website lain sulit dikutip. Konten yang memuat data, pengalaman, atau pendapat Anda sendiri — harga, proses kerja, hasil nyata, studi kasus — jauh lebih mungkin dipilih AI sebagai sumber.",
+          "**Jawab pertanyaan secara langsung.** Tulis jawaban di bawah heading berbentuk pertanyaan, misalnya \u201CBerapa biaya pembuatan website untuk UMKM di Jogja?\u201D lalu jawab dengan jelas di kalimat pertama. AI mencari jawaban yang bisa dikutip utuh, bukan paragraf berputar-putar.",
+          "**Buat konten yang mudah dikutip.** Gunakan list, tabel, dan angka. Struktur yang rapi bukan cuma enak dibaca manusia — ia juga enak \u201Cdibaca\u201D mesin AI yang sedang menyusun jawaban.",
+          "**Jaga reputasi di luar website Anda.** Ulasan Google yang konsisten, profil direktori bisnis yang lengkap, dan pemberitaan media semuanya menjadi sinyal bagi AI bahwa bisnis Anda nyata dan tepercaya. AI tidak hanya membaca website Anda; ia membaca jejak digital Anda secara keseluruhan.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Ukurannya pun berubah",
+      },
+      {
+        type: "paragraph",
+        text: "Kalau dulu Anda memantau posisi ranking di Google, sekarang ada metrik baru: **citation share** — seberapa sering bisnis Anda dikutip dalam jawaban AI. Sejak **31 Agustus 2026**, Search Console sudah menyediakan laporan performa generative AI untuk AI Overviews dan AI Mode. Anda bisa mulai melihat apakah konten Anda muncul di jawaban AI, bukan sekadar di halaman hasil pencarian.",
+      },
+      {
+        type: "heading",
+        text: "Lima langkah awal minggu ini",
+      },
+      {
+        type: "paragraph",
+        text: "Anda tidak perlu merombak seluruh website untuk mulai. Lima langkah ini bisa dikerjakan minggu ini juga:",
+      },
+      {
+        type: "list",
+        items: [
+          "Tambahkan bagian tanya-jawab di halaman layanan Anda, dengan pertanyaan yang benar-benar ditanyakan pelanggan.",
+          "Cantumkan angka asli di konten Anda — harga, durasi pengerjaan, jumlah proyek yang diselesaikan.",
+          "Perbarui satu artikel lama dengan informasi terbaru, supaya tetap segar di mata Perplexity dan mesin AI lain.",
+          "Rapikan Google Business Profile Anda dan balas semua ulasan, termasuk yang negatif.",
+          "Pastikan nama, alamat, dan nomor telepon Anda konsisten di website, media sosial, dan direktori bisnis.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "GEO bukan pengganti SEO — ia adalah kelanjutan alaminya.",
+      },
+      {
+        type: "paragraph",
+        text: "Bisnis yang sudah punya konten bagus dan reputasi yang konsisten sebenarnya sudah setengah jalan. Tinggal memastikan konten itu ditulis dengan cara yang bisa dikutip mesin.",
+      },
+      {
+        type: "paragraph",
+        text: "Dan kalau Anda ingin memastikan website dan konten bisnis Anda siap untuk era pencarian AI ini — dari struktur halaman sampai strategi kontennya — tim Agats bisa membantu menyiapkannya. Karena pelanggan masa depan tidak akan menemukan Anda lewat halaman kedua Google. Mereka akan menemukan Anda lewat jawaban pertama ChatGPT.",
+      },
     ],
-    type: "Blog",
-    categories: ["Digital Advertising", "Social Media"],
-    date: "Feb 2026",
-    readTime: "4 min read",
-    palette: ["#F4C4D8", "#9AD1BA"],
-  },
-  {
-    id: "building-brand-memory-structures",
-    photo: "photo-1763705857736-2b4f16a33758",
-    title: "Distinctive Assets: How Audiences Remember You in Two Seconds",
-    excerpt:
-      "Color, silhouette, typography, and signature motion cues do the heavy lifting long before someone reads your tagline.",
-    body: [
-      "Consistent visual codes—like a bold hue, recognizable shape language, or unmistakable kinetic rhythm—make every impression work harder.",
-      "Audit your touchpoints quarterly so every channel reinforces the same unmistakable brand signature.",
-    ],
-    type: "Blog",
+    type: "Journal",
     categories: ["Marketing"],
-    date: "Jan 2026",
-    readTime: "4 min read",
-    palette: ["#C8E4D7", "#F9C5DA"],
+    date: "2026-12-04",
+    readTime: "5 menit baca",
+    readingMinutes: 5,
+    author: "Ibrahim",
+    palette: ["#C8E4D7", "#FFB6D3"],
+    sources: [
+      "https://www.pine-technologies.com/blog/what-is-geo-generative-engine-optimization",
+      "https://beancount.io/blog/2026/07/16/generative-engine-optimization-geo-small-business-guide",
+      "https://www.enrichlabs.ai/blog/generative-engine-optimization-geo-complete-guide-2026",
+    ],
   },
 ];
 
