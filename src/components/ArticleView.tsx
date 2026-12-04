@@ -7,7 +7,6 @@ import {
   formatDateId,
   readTimeEn,
   type ArticleBlock,
-  type ArticleImage,
   type BlogPost,
 } from "@/lib/content";
 import { PlaceholderArtwork } from "@/components/Icons";
@@ -35,166 +34,42 @@ function renderInline(text: string, keyPrefix: string) {
   });
 }
 
-/** Editorial figure: plain photo with a small mono caption + credit. */
-function ArticleFigure({ image }: { image: ArticleImage }) {
-  return (
-    <figure className="article-figure">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt={image.alt} loading="lazy" />
-      {(image.caption || image.credit) && (
-        <figcaption>
-          {image.caption && <span>{image.caption}</span>}
-          {image.credit && (
-            <span className="article-credit"> — {image.credit}</span>
-          )}
-        </figcaption>
-      )}
-    </figure>
-  );
-}
-
-/** Renders one block's inner content (used inside split text columns). */
-function BlockContent({
-  block,
-  prefix,
-}: {
-  block: ArticleBlock;
-  prefix: string;
-}) {
-  switch (block.type) {
-    case "heading":
-      return <h2>{renderInline(block.text, `${prefix}-h`)}</h2>;
-    case "paragraph":
-      return <p>{renderInline(block.text, `${prefix}-p`)}</p>;
-    case "list":
-      return (
-        <ul className={block.columns === 2 ? "article-list-2col" : undefined}>
-          {block.items.map((item, i) => (
-            <li key={i}>{renderInline(item, `${prefix}-li-${i}`)}</li>
-          ))}
-        </ul>
-      );
-    case "quote":
-      return (
-        <blockquote>{renderInline(block.text, `${prefix}-q`)}</blockquote>
-      );
-    case "callout":
-      return (
-        <div className="article-callout">
-          {renderInline(block.text, `${prefix}-c`)}
-        </div>
-      );
-    case "stat":
-      return (
-        <div className="article-stat">
-          <span className="article-stat-value">{block.value}</span>
-          <span className="article-stat-label">{block.label}</span>
-        </div>
-      );
-    default:
-      /* image / split blocks are not nested inside splits. */
-      return null;
-  }
-}
-
 function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
-  let headingCount = 0;
-  let firstParagraphDone = false;
   return (
     <>
       {blocks.map((block, idx) => {
-        const key = `b-${idx}`;
         switch (block.type) {
-          case "heading": {
-            headingCount += 1;
-            return (
-              <React.Fragment key={key}>
-                {headingCount > 1 && <div className="article-divider" />}
-                <h2>{renderInline(block.text, `${key}-h`)}</h2>
-              </React.Fragment>
-            );
-          }
-          case "paragraph": {
-            const isLead = !firstParagraphDone;
-            firstParagraphDone = true;
-            return (
-              <div key={key} className="article-narrow">
-                <p className={isLead ? "article-lead" : undefined}>
-                  {renderInline(block.text, `${key}-p`)}
-                </p>
-              </div>
-            );
-          }
+          case "heading":
+            return <h2 key={idx}>{renderInline(block.text, `h-${idx}`)}</h2>;
+          case "paragraph":
+            return <p key={idx}>{renderInline(block.text, `p-${idx}`)}</p>;
           case "list":
-            return block.columns === 2 ? (
-              <ul key={key} className="article-list-2col">
+            return (
+              <ul key={idx}>
                 {block.items.map((item, i) => (
-                  <li key={i}>{renderInline(item, `${key}-li-${i}`)}</li>
+                  <li key={i}>{renderInline(item, `li-${idx}-${i}`)}</li>
                 ))}
               </ul>
-            ) : (
-              <div key={key} className="article-narrow">
-                <ul>
-                  {block.items.map((item, i) => (
-                    <li key={i}>{renderInline(item, `${key}-li-${i}`)}</li>
-                  ))}
-                </ul>
-              </div>
             );
           case "quote":
             return (
-              <div key={key} className="article-narrow">
-                <blockquote>
-                  {renderInline(block.text, `${key}-q`)}
-                </blockquote>
-              </div>
+              <blockquote key={idx}>
+                {renderInline(block.text, `q-${idx}`)}
+              </blockquote>
             );
           case "callout":
             return (
-              <div key={key} className="article-narrow">
-                <div className="article-callout">
-                  {renderInline(block.text, `${key}-c`)}
-                </div>
+              <div key={idx} className="article-callout">
+                {renderInline(block.text, `c-${idx}`)}
               </div>
             );
           case "stat":
             return (
-              <div key={key} className="article-stat">
+              <div key={idx} className="article-stat">
                 <span className="article-stat-value">{block.value}</span>
                 <span className="article-stat-label">{block.label}</span>
               </div>
             );
-          case "image":
-            return <ArticleFigure key={key} image={block} />;
-          case "split": {
-            const text = (
-              <div className="article-split-text">
-                {block.blocks.map((b, i) => (
-                  <BlockContent key={i} block={b} prefix={`${key}-s${i}`} />
-                ))}
-              </div>
-            );
-            const image = (
-              <div className="article-split-image">
-                <ArticleFigure image={block.image} />
-              </div>
-            );
-            return (
-              <div key={key} className="article-split">
-                {block.imageSide === "left" ? (
-                  <>
-                    {image}
-                    {text}
-                  </>
-                ) : (
-                  <>
-                    {text}
-                    {image}
-                  </>
-                )}
-              </div>
-            );
-          }
           default:
             return null;
         }
@@ -312,11 +187,6 @@ export function ArticleView({
             lightText
           />
         </div>
-        {post.photoCredit && (
-          <p className="mx-auto mt-3 max-w-[920px] text-right font-mono text-xs tracking-wide text-[#1d2b25]/50">
-            {post.photoCredit}
-          </p>
-        )}
 
         {/* Body — calm editorial column */}
         <div className="article-body mx-auto mt-12 md:mt-16">
