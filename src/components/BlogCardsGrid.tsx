@@ -3,7 +3,12 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BlogPost, formatDateId } from "@/lib/content";
+import {
+  BlogPost,
+  categoryLabelEn,
+  formatDateEn,
+  readTimeEn,
+} from "@/lib/content";
 import { DUR, EASE_OUT, STAGGER, prefersReducedMotion } from "@/lib/motion";
 import { PlaceholderArtwork } from "@/components/Icons";
 import { TransitionLink } from "@/components/PageTransition";
@@ -90,7 +95,7 @@ export function BlogCardsGrid({
                 <PlaceholderArtwork
                   photo={post.photo}
                   palette={[post.palette[0], post.palette[1], "#F3F0EA"]}
-                  sublabel={post.categories[0]}
+                  sublabel={categoryLabelEn(post.categories[0])}
                   variant="editorial"
                   duotoneOverlay
                   lightText
@@ -104,7 +109,8 @@ export function BlogCardsGrid({
                   isOnBlue ? "text-[#f3f0ea]/80" : "text-[#1d2b25]/70"
                 }`}
               >
-                {post.type} • {post.categories.join(", ")}
+                {post.type} •{" "}
+                {post.categories.map(categoryLabelEn).join(", ")}
               </p>
               <h3
                 className={`mt-2 font-body text-[16px] font-semibold leading-snug md:text-[18px] ${
@@ -120,7 +126,7 @@ export function BlogCardsGrid({
                   isOnBlue ? "text-[#f3f0ea]/60" : "text-[#1d2b25]/55"
                 }`}
               >
-                {formatDateId(post.date)} • {post.readTime}
+                {formatDateEn(post.date)} • {readTimeEn(post.readingMinutes)}
               </p>
             </div>
           </TransitionLink>

@@ -1,13 +1,29 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { BLOG_POSTS, formatDateId, SITE_BRAND } from "@/lib/content";
+import {
+  BLOG_POSTS,
+  categoryLabelEn,
+  formatDateEn,
+  readTimeEn,
+  SITE_BRAND,
+} from "@/lib/content";
 import { PlaceholderArtwork } from "@/components/Icons";
 import { SplitHeading } from "@/components/SplitHeading";
 import { BlogCardsGrid } from "@/components/BlogCardsGrid";
 import { TransitionLink } from "@/components/PageTransition";
 
 const CATEGORIES = ["Semua", "Developer", "IT", "Bisnis", "Marketing"];
+
+/** Filter values stay Indonesian; only the displayed label is English. */
+const CATEGORY_LABEL_EN: Record<string, string> = {
+  Semua: "All",
+  Bisnis: "Business",
+};
+
+function categoryFilterLabel(category: string): string {
+  return CATEGORY_LABEL_EN[category] ?? category;
+}
 
 export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua");
@@ -57,7 +73,9 @@ export default function BlogPage() {
                 photo={featuredPost.photo}
                 palette={[featuredPost.palette[0], featuredPost.palette[1], "#FF9EC4"]}
                 label="FEATURED"
-                sublabel={featuredPost.categories.join(" • ")}
+                sublabel={featuredPost.categories
+                  .map(categoryLabelEn)
+                  .join(" • ")}
                 variant="editorial"
                 duotoneOverlay
                 lightText
@@ -67,10 +85,12 @@ export default function BlogPage() {
 
           <div className="flex flex-col items-center justify-center rounded-[40px] bg-[#0f7a55] px-7 py-7 text-center text-[#f3f0ea] lg:col-span-5 lg:aspect-square lg:rounded-full lg:p-12">
             <p className="text-xs text-[#f3f0ea]/85">
-              {featuredPost.type} • {featuredPost.categories.join(", ")}
+              {featuredPost.type} •{" "}
+              {featuredPost.categories.map(categoryLabelEn).join(", ")}
             </p>
             <p className="mt-1.5 text-xs text-[#f3f0ea]/70">
-              {formatDateId(featuredPost.date)} • {featuredPost.readTime}
+              {formatDateEn(featuredPost.date)} •{" "}
+              {readTimeEn(featuredPost.readingMinutes)}
             </p>
             <h2 className="h2-type mt-4 max-w-md leading-[0.95]! text-[#f3f0ea]">
               {featuredPost.title}
@@ -116,7 +136,7 @@ export default function BlogPage() {
                         active ? "bg-[#0f7a55]" : "bg-[#1d2b25]/45"
                       }`}
                     />
-                    {category}
+                    {categoryFilterLabel(category)}
                   </button>
                 </li>
               );

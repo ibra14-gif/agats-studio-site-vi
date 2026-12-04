@@ -31,9 +31,15 @@ export type ArticleBlock =
 export interface BlogPost {
   id: string;
   slug: string;
+  /** English (default language of the site). Indonesian versions live in
+      titleId / excerptId / bodyId. */
   title: string;
   excerpt: string;
   body: ArticleBlock[];
+  /** Indonesian versions of title / excerpt / body. */
+  titleId: string;
+  excerptId: string;
+  bodyId: ArticleBlock[];
   type: string;
   categories: string[];
   /** ISO date, e.g. "2026-12-04". Render with formatDateId(). */
@@ -83,6 +89,39 @@ export function formatDateId(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   if (!y || !m || !d || m < 1 || m > 12) return iso;
   return `${d} ${MONTHS_ID[m - 1]} ${y}`;
+}
+
+const MONTHS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** "2026-12-04" -> "December 4, 2026" (English counterpart of formatDateId). */
+export function formatDateEn(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d || m < 1 || m > 12) return iso;
+  return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+}
+
+/** Category display label in English. The underlying category values stay
+    Indonesian so the listing filter keeps working. */
+export function categoryLabelEn(category: string): string {
+  return category === "Bisnis" ? "Business" : category;
+}
+
+/** "5 min read" from reading minutes (English counterpart of readTime). */
+export function readTimeEn(minutes: number): string {
+  return `${minutes} min read`;
 }
 
 export const SITE_BRAND = {
@@ -265,10 +304,109 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "pp-33-2026-checklist-data-pribadi",
     slug: "pp-33-2026-checklist-data-pribadi",
     photo: "photo-1551288049-bebda4e38f71",
-    title: "PP 33/2026 Berlaku 16 Januari 2027: Checklist Data Pribadi untuk Website Bisnis Kecil",
+    title: "PP 33/2026 Takes Effect on 16 January 2027: A Personal Data Checklist for Small Business Websites",
+    titleId: "PP 33/2026 Berlaku 16 Januari 2027: Checklist Data Pribadi untuk Website Bisnis Kecil",
     excerpt:
+      "PP 33/2026 takes full effect on 16 January 2027 — with no exemption for small businesses. Seven things you can sort out now, before enforcement really kicks in.",
+    excerptId:
       "PP 33/2026 berlaku penuh 16 Januari 2027 — dan tidak ada pengecualian untuk usaha kecil. Tujuh hal yang bisa Anda bereskan sekarang, sebelum pengawasan benar-benar berjalan.",
     body: [
+      {
+        type: "paragraph",
+        text: "Have you ever checked what data your website collects? Names and WhatsApp numbers from the contact form. Addresses and phone numbers from the checkout page. Email addresses from customers who signed up for the newsletter. All of that is personal data — and starting **16 January 2027**, how you collect it is regulated by law.",
+      },
+      {
+        type: "paragraph",
+        text: "That rule is **Government Regulation No. 33 of 2026 (PP 33/2026)**, the implementing regulation of the Personal Data Protection Law (UU PDP No. 27/2022). The regulation was enacted and promulgated on **16 July 2026**, and takes full effect on **16 January 2027**. From December 2026, that leaves about six weeks. Meanwhile, there is almost no content explaining this rule for small businesses — even though it touches nearly every business website.",
+      },
+      {
+        type: "stat",
+        value: "Jan 16, 2027",
+        label: "PP 33/2026 takes full effect — about six weeks from December 2026",
+      },
+      {
+        type: "heading",
+        text: "“My business is small — surely this doesn't apply to me?”",
+      },
+      {
+        type: "paragraph",
+        text: "Unfortunately, it does. The rule makes no exception for small businesses. As long as your website collects data that can identify someone — a contact form, a checkout, a newsletter signup — your business acts as a **Personal Data Controller**. That means you are responsible for the data you collect, how you store it, and what happens if it leaks. Small businesses are actually the most vulnerable, because they usually have no legal team and no dedicated IT security team.",
+      },
+      {
+        type: "heading",
+        text: "What are the penalties for non-compliance?",
+      },
+      {
+        type: "paragraph",
+        text: "Administrative sanctions are tiered: written warnings, temporary suspension of data processing, deletion or destruction of data, and administrative fines of up to **2% of your annual revenue or income**.",
+      },
+      {
+        type: "paragraph",
+        text: "Separately, the PDP Law also provides criminal sanctions: up to **5–6 years in prison** and/or fines of **Rp200–500 million** (latest figures under Law No. 1/2026). For corporations, fines can reach **10x** that amount.",
+      },
+      {
+        type: "quote",
+        text: "These figures are not meant to scare you. The point is simple: this rule is serious.",
+      },
+      {
+        type: "paragraph",
+        text: "The good news is that the basic steps toward compliance are not as complicated as they sound.",
+      },
+      {
+        type: "heading",
+        text: "Checklist: seven things you can sort out now",
+      },
+      {
+        type: "paragraph",
+        text: "Here is a practical checklist. You don't have to finish everything today — but every box you tick is one less risk.",
+      },
+      {
+        type: "list",
+        items: [
+          "**Publish an honest privacy policy.** Write it in plain language: what data you collect, what you use it for, how long you keep it, and who you share it with — for example, your payment provider or delivery service. Link to it from your website footer so anyone can find it easily.",
+          "**Get valid consent.** Don't pre-tick consent boxes for customers; let customers tick them themselves — and keep proof of that consent. For newsletters, use double opt-in where possible: customers confirm by email that they genuinely want to hear from you.",
+          "**Install a cookie consent banner.** If your website uses cookies for analytics or advertising, tell visitors and give them a choice. This is already standard on many websites, and visitors are increasingly used to it.",
+          "**Secure your website.** Use HTTPS (an SSL certificate), update your CMS, themes, and plugins regularly, and limit who can access your website dashboard. Data breaches most often happen not because of sophisticated attacks, but because of long-known vulnerabilities that were never patched.",
+          "**Prepare a plan for a data breach.** PP 33/2026 requires breach notification within **3×24 hours** to data subjects and to the Authority. Three days sounds like a long time, but in practice it disappears fast if you have no plan: who to contact, what to say, and how to stop the breach. Write this simple plan now, while things are still calm.",
+          "**Learn the terms DPIA and DPO.** A DPIA (impact assessment) is required for high-risk data processing — for example, if you process data at a large scale or process sensitive data. A DPO (Data Protection Officer) must be appointed for certain types of processing. For most small businesses, neither may be mandatory today, but you need to know when they become mandatory as your business grows.",
+          "**Clear out data you no longer need.** Don't keep customer data forever “just in case”. Delete data whose retention period has passed. The less data you store, the smaller your risk.",
+        ],
+      },
+      {
+        type: "stat",
+        value: "3×24 hours",
+        label: "deadline to notify a data breach to data subjects and the Authority",
+      },
+      {
+        type: "heading",
+        text: "One important note about timing",
+      },
+      {
+        type: "paragraph",
+        text: "The Personal Data Protection Authority — the body that will oversee this regulation — is still being established and is expected to become effective only around **2028**. The text of the regulation itself was not even available on the JDIH site in early September 2026.",
+      },
+      {
+        type: "paragraph",
+        text: "But don't use that as a reason to wait. The regulation has been enacted, its effective date is clear, and good data habits take time to build. Businesses that start now will be far calmer when oversight actually begins.",
+      },
+      {
+        type: "heading",
+        text: "Start with the easiest steps",
+      },
+      {
+        type: "paragraph",
+        text: "If the seven points above feel like a lot, start with the three highest-impact ones: publish a privacy policy, enable HTTPS and update regularly, and clean up data you no longer need. Those three steps alone close most of the common gaps on small business websites.",
+      },
+      {
+        type: "paragraph",
+        text: "And if you feel your website needs a review — from its privacy policy to its basic security — the Agats team can help check it. Not to scare you, but so you can head into 2027 with peace of mind.",
+      },
+      {
+        type: "callout",
+        text: "Disclaimer: This article is provided as general information and is not legal advice. Personal data protection rules keep evolving; for decisions specific to your business, consult a legal adviser.",
+      },
+    ],
+    bodyId: [
       {
         type: "paragraph",
         text: "Pernahkah Anda memeriksa data apa saja yang dikumpulkan website Anda? Nama dan nomor WhatsApp dari form kontak. Alamat dan nomor telepon dari halaman checkout. Alamat email dari pelanggan yang mendaftar newsletter. Semua itu adalah data pribadi — dan mulai **16 Januari 2027**, cara Anda mengumpulkannya diatur oleh hukum.",
@@ -382,10 +520,110 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "92-persen-umkm-insiden-siber",
     slug: "92-persen-umkm-insiden-siber",
     photo: "photo-1677442136019-21780ecad995",
-    title: "92% UMKM Indonesia Sudah Kena Insiden Siber: Ancaman yang Tidak Lagi Menunggu Korporasi Besar",
+    title: "92% of Indonesian MSMEs Have Already Suffered a Cyber Incident: A Threat That No Longer Waits for Big Corporations",
+    titleId: "92% UMKM Indonesia Sudah Kena Insiden Siber: Ancaman yang Tidak Lagi Menunggu Korporasi Besar",
     excerpt:
+      "92% of small and medium enterprises in Indonesia experienced at least one cyber incident in the last 12 months. Five basic steps that close most of the gaps — without buying an expensive system.",
+    excerptId:
       "92% perusahaan kecil-menengah di Indonesia mengalami minimal satu insiden siber dalam 12 bulan terakhir. Lima langkah dasar yang menutup sebagian besar celah — tanpa membeli sistem mahal.",
     body: [
+      {
+        type: "paragraph",
+        text: "If you asked who hackers target in Indonesia, the honest answer might surprise you: not big companies. A Kaspersky survey of 1,800 IT and security decision-makers in 18 countries found that **92% of small and medium enterprises in Indonesia experienced at least one cyber incident in the last 12 months**. That is above the global average of 86% — and the third-highest in Asia Pacific, after Vietnam (97%) and Malaysia (95%). The findings were published by Periskop on 14 September 2026.",
+      },
+      {
+        type: "paragraph",
+        text: "In other words, if you are a small business owner and feel you have never suffered a cyberattack, you are most likely part of a lucky minority — or you just haven't noticed it yet.",
+      },
+      {
+        type: "stat",
+        value: "92%",
+        label: "of Indonesian MSMEs that experienced at least one cyber incident in the last 12 months (Kaspersky)",
+      },
+      {
+        type: "heading",
+        text: "The most dangerous myth: “My business is too small to be hacked”",
+      },
+      {
+        type: "paragraph",
+        text: "This is the myth we hear most often from business owners. The logic sounds reasonable on the surface: why would hackers target a small shop when there are banks and large companies whose data is worth more?",
+      },
+      {
+        type: "paragraph",
+        text: "The answer is simple: because a small shop is easier to break into. Your customer data, bank account access, and marketplace accounts are still valuable — and your defences are far weaker than a large company's.",
+      },
+      {
+        type: "quote",
+        text: "Hackers don't choose targets based on business size; they choose them based on how easy they are to break into.",
+      },
+      {
+        type: "heading",
+        text: "The attacks aren't sophisticated — and that's the problem",
+      },
+      {
+        type: "paragraph",
+        text: "Look at the most common incidents hitting Indonesian MSMEs: software vulnerability exploitation **20%**, phishing **19%**, and mass malware **18%**. Meanwhile zero-day attacks — vulnerabilities nobody knows about yet that require high-level skill — account for only **6%**.",
+      },
+      {
+        type: "paragraph",
+        text: "In other words, MSMEs don't fall because of sophisticated attacks that are impossible to prevent. They fall because of well-known gaps: software that is never updated, employees who click phishing links, and dangerous files downloaded without suspicion. All of that can be prevented with basic steps.",
+      },
+      {
+        type: "paragraph",
+        text: "Ransomware is also rising fast. In the first quarter of 2026, **4.01% of Indonesian MSMEs were targeted by ransomware**, up from 2.83% in the first quarter of 2025 — and above the Southeast Asian average of 3.51%. The Verizon DBIR 2025 report notes ransomware appeared in **88% of SME data breaches**, compared with 39% in large organizations. Once your files are locked by ransomware, you are left with two options: pay the ransom with no guarantee your files will return, or lose that data forever.",
+      },
+      {
+        type: "heading",
+        text: "People are the biggest gap",
+      },
+      {
+        type: "paragraph",
+        text: "As many as **26% of respondents** in the Kaspersky survey named low security awareness among non-IT workers as the biggest risk. It makes sense: a business's cybersecurity is often only as strong as its least cautious team member.",
+      },
+      {
+        type: "paragraph",
+        text: "The tactics are getting sneakier too. Malware attacks disguised as five popular AI services surged around **5x** — **33,352 attacks were recorded in January–April 2026**, compared with the previous period. Employees looking for free AI tools to help with their work can unknowingly download malware onto office computers.",
+      },
+      {
+        type: "heading",
+        text: "The good news: awareness is rising",
+      },
+      {
+        type: "paragraph",
+        text: "There is a positive side to the same data: **78% of Indonesian MSMEs have already raised their cybersecurity budgets this year**. Business owners are starting to pay attention — and you are not alone if you decide to start fixing things now.",
+      },
+      {
+        type: "heading",
+        text: "A low-cost security checklist for small businesses",
+      },
+      {
+        type: "paragraph",
+        text: "You don't need to buy an expensive system. These five basic steps close most of the gaps attackers exploit:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Turn on two-factor authentication (2FA) on all important accounts.** Email, marketplaces, mobile banking, and business social media. This single step has the biggest impact, and it's free.",
+          "**Update everything.** Cashier software, website plugins, themes, and apps on your phone. Most exploited software vulnerabilities already have patches — they just need to be installed.",
+          "**Use different passwords, and store them in a password manager.** One password for every account means one breach opens all your doors.",
+          "**Be suspicious of urgent messages.** Phishing almost always uses a sense of urgency: “your account will be closed”, “verify now”, “a package is being held”. If in doubt, don't click the link — open the official app and check from there.",
+          "**Back up important data regularly.** Customer lists, bookkeeping, and stock. Backups are the last line of defence when ransomware strikes, and they can be free or minimal in cost with an external hard drive and cloud storage.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Security is a habit, not a project",
+      },
+      {
+        type: "paragraph",
+        text: "Cybersecurity is not something you do once and finish. It's a habit: routine updates, 2FA switched on, and a team that knows how to spot a suspicious message.",
+      },
+      {
+        type: "paragraph",
+        text: "And if you want to make sure your business website isn't the way in for an attack — from outdated plugins to insecure forms — the Agats team can help check it. Better to patch the gaps today than to explain to customers tomorrow why their data leaked.",
+      },
+    ],
+    bodyId: [
       {
         type: "paragraph",
         text: "Kalau ada yang bertanya siapa target peretas di Indonesia, jawaban yang jujur mungkin mengejutkan: bukan perusahaan besar. Survei Kaspersky terhadap 1.800 pengambil keputusan TI dan keamanan di 18 negara menemukan bahwa **92% perusahaan kecil-menengah di Indonesia mengalami minimal satu insiden siber dalam 12 bulan terakhir**. Angkanya di atas rata-rata global 86% — dan tertinggi ketiga di Asia Pasifik, setelah Vietnam (97%) dan Malaysia (95%). Temuan ini dipublikasikan Periskop pada 14 September 2026.",
@@ -499,10 +737,108 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "ai-bikin-website-gunanya-developer",
     slug: "ai-bikin-website-gunanya-developer",
     photo: "photo-1626785774625-ddcddc3445e9",
-    title: "AI Bisa Bikin Website dalam Hitungan Menit — Lalu Apa Gunanya Developer?",
+    title: "AI Can Build a Website in Minutes — So What Are Developers For?",
+    titleId: "AI Bisa Bikin Website dalam Hitungan Menit — Lalu Apa Gunanya Developer?",
     excerpt:
+      "AI can build a website in minutes — but integration, security, and accountability still need a developer. What does that mean for business owners?",
+    excerptId:
       "AI bisa membuat website dalam hitungan menit — tapi integrasi, keamanan, dan akuntabilitas tetap butuh developer. Apa artinya untuk pemilik usaha?",
     body: [
+      {
+        type: "paragraph",
+        text: "On 26 July 2026, the OpenAI account on Threads showed off a demo with a simple claim: “now anyone can build a website”. The thread received 220 likes and 25 comments, and the comments were split: some curious, some sceptical.",
+      },
+      {
+        type: "paragraph",
+        text: "A few months later, on 16 November 2026, GoDaddy demonstrated the Airo AI Builder on Threads: a complete coffee shop website — logo, menu, order-ahead feature, then converted into a PWA — built from a text description alone, without writing a single line of code.",
+      },
+      {
+        type: "paragraph",
+        text: "So the question is fair: if AI can build a website in minutes, what are developers for? And if you are a business owner, why still pay for website development?",
+      },
+      {
+        type: "paragraph",
+        text: "The answer is more nuanced than the demos suggest.",
+      },
+      {
+        type: "heading",
+        text: "What AI can already do: drafts and prototypes",
+      },
+      {
+        type: "paragraph",
+        text: "No need to pretend otherwise: AI is genuinely very good as a starting point. You can get a draft website in minutes, try a few design directions, and see a rough picture before deciding. For the simplest needs — an announcement page, a short profile, a one-off landing page — AI output is often good enough.",
+      },
+      {
+        type: "paragraph",
+        text: "This is where the shift lies: a developer's work no longer starts from a blank screen. The starting point already exists. What changes is what happens after that.",
+      },
+      {
+        type: "heading",
+        text: "What AI can't do yet: integration and accountability",
+      },
+      {
+        type: "paragraph",
+        text: "The sceptical comments on that OpenAI thread touched on a real problem: CRM integration, payments, and workflows remain a challenge. A business website is not just a display — it has to connect to payment systems, record orders correctly, send notifications to WhatsApp, and store customer data securely. This is where the smooth demo often stops, and the real work begins.",
+      },
+      {
+        type: "paragraph",
+        text: "The quality of AI-generated code is also a problem. A Purdue study found **52% of AI programming answers contain inaccuracies**. Snyk's 2026 data records that **over 40% of AI-generated code contains at least one critical vulnerability**. AI does generate code **55% faster** — but code churn, code that has to be rewritten or fixed, rises **41%**. Fast to write, fast to fix too.",
+      },
+      {
+        type: "quote",
+        text: "In short: AI makes code faster, but it doesn't make that code correct, secure, or suited to your business needs.",
+      },
+      {
+        type: "stat",
+        value: "40%+",
+        label: "of AI-generated code contains at least one critical vulnerability (Snyk 2026)",
+      },
+      {
+        type: "heading",
+        text: "Developers use AI too — with suspicion",
+      },
+      {
+        type: "paragraph",
+        text: "Interestingly, developers are not a group that rejects AI. The Stack Overflow Developer Survey 2025, covering **more than 49,000 developers**, recorded **84% using or planning to use AI tools**, up from 76% in the previous survey. AI is already part of how developers work.",
+      },
+      {
+        type: "paragraph",
+        text: "But the next number is the important one: only **33% trust the accuracy of AI output**, and **46% actively distrust it**. Developers use AI like a fast but careless intern: the results are always checked, tested, and fixed before use. Trust is not given for free — it is earned through verification.",
+      },
+      {
+        type: "paragraph",
+        text: "This is the fundamental difference between a “finished website” and a “website you can rely on”. The first can be made by AI in minutes. The second needs someone who checks, tests, and takes responsibility for the result.",
+      },
+      {
+        type: "heading",
+        text: "Will developer jobs disappear?",
+      },
+      {
+        type: "paragraph",
+        text: "Job market data doesn't support that fear. The US Bureau of Labor Statistics (BLS) projects web developer and digital designer jobs to grow **7% over 2024–2034**, with around **14,500 openings per year**. The jobs aren't disappearing — they're changing.",
+      },
+      {
+        type: "paragraph",
+        text: "The developer's role is shifting from “writing code from scratch” to “designing, integrating, securing, and taking responsibility”. Just as calculators didn't eliminate accountants, AI doesn't eliminate developers — it removes the most mechanical part of the work and leaves the part that most needs human judgement.",
+      },
+      {
+        type: "heading",
+        text: "So, what does this mean for you as a business owner?",
+      },
+      {
+        type: "paragraph",
+        text: "If you're tempted to try an AI website builder, go ahead — it's a great way to visualise your idea. But before that website accepts customer payments, stores their data, and represents your business in public, three questions need answers: has its security been checked? Do its integrations really work? And if something breaks, who is responsible for fixing it?",
+      },
+      {
+        type: "paragraph",
+        text: "Before deciding, there's a simple way to tell a serious provider from one that merely leans on AI: ask how they test a website before handing it over, how they handle payments and customer data, and what happens if something breaks after the website goes live. The answers to those three questions matter far more than how fast your website gets finished.",
+      },
+      {
+        type: "paragraph",
+        text: "At Agats, we use AI to speed up our work — drafting faster, trying more design variations, and automating repetitive tasks. But every website we deliver is still checked, tested, and guaranteed by a human. Because your website is not just a display; it is part of your business. And your business deserves more than a draft.",
+      },
+    ],
+    bodyId: [
       {
         type: "paragraph",
         text: "Pada 26 Juli 2026, akun OpenAI di Threads memamerkan demo dengan klaim sederhana: \u201Cnow anyone can build a website\u201D — sekarang siapa pun bisa membuat website. Utas itu mendapat 220 likes dan 25 komentar, dan komentarnya terbelah dua: ada yang penasaran, ada yang skeptis.",
@@ -615,10 +951,115 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "geo-direkomendasikan-chatgpt",
     slug: "geo-direkomendasikan-chatgpt",
     photo: "photo-1505682634904-d7c8d95cdc50",
-    title: "GEO: Cara Agar Bisnismu Direkomendasikan ChatGPT & AI Overviews",
+    title: "GEO: How to Get Your Business Recommended by ChatGPT & AI Overviews",
+    titleId: "GEO: Cara Agar Bisnismu Direkomendasikan ChatGPT & AI Overviews",
     excerpt:
+      "Your next customer asks ChatGPT, not Google. How to get your business recommended by AI — and five first steps you can take this week.",
+    excerptId:
       "Pelanggan Anda berikutnya bertanya ke ChatGPT, bukan ke Google. Cara agar bisnismu direkomendasikan AI — dan lima langkah awal yang bisa dikerjakan minggu ini.",
     body: [
+      {
+        type: "paragraph",
+        text: "Imagine your next customer. They don't open Google and type keywords. They open ChatGPT and ask, “Recommend a good, affordable wedding photographer in Jogja.” Or, “Where's the best iced palm-sugar milk coffee in Sleman?”",
+      },
+      {
+        type: "paragraph",
+        text: "If your business doesn't appear in that answer, you're invisible. Not because your business is bad — but because AI can't quote you.",
+      },
+      {
+        type: "paragraph",
+        text: "This is the big shift happening in how people find businesses. The battle used to be Google rankings. Now there's a new battle: becoming the answer AI recommends. The practice has a name: **GEO, Generative Engine Optimization**.",
+      },
+      {
+        type: "heading",
+        text: "From ranking to recommendation",
+      },
+      {
+        type: "paragraph",
+        text: "The term GEO comes from a paper by Princeton and IIT Delhi published in November 2023 and presented at KDD 2024. The researchers tested various methods on a benchmark of around **10,000 queries**, and the result: GEO methods can increase visibility in generative answers by up to **40%**. One of the most effective methods turned out to be simple — adding citations, statistics, and references to content.",
+      },
+      {
+        type: "stat",
+        value: "+40%",
+        label: "increase in visibility in generative answers with GEO methods",
+      },
+      {
+        type: "paragraph",
+        text: "The shift in search behaviour is real. Gartner projects traditional search query volume to fall by around **25% by the end of 2026**. Google now shows AI Overviews on around **1 in 5 searches** — and when an AI summary is on screen, users click through to regular results only around **8%** of the time, compared with **15%** when there is no summary. In other words, more and more searches end inside the AI answer, without ever visiting any website.",
+      },
+      {
+        type: "heading",
+        text: "This is actually an opportunity for small businesses",
+      },
+      {
+        type: "paragraph",
+        text: "The good news is that this shift doesn't always hurt small businesses. Referrals from AI to small business websites surged **123% in 2025**. AI doesn't always pick the biggest brand — it picks the source that is easiest to quote.",
+      },
+      {
+        type: "paragraph",
+        text: "How each AI engine cites also differs, and this matters for your strategy. ChatGPT tends to cite Wikipedia and encyclopaedic sources, around **7 sources per answer**. Perplexity cites up to **16 sources** and is heavily biased toward fresh content — content published less than **30 days** ago has a far greater chance of being cited. Meanwhile Google AI Overviews rest on its own Search index, so what's already strong in Google Search has a head start in AI Overviews.",
+      },
+      {
+        type: "paragraph",
+        text: "That means small businesses that actively keep their content fresh have a real chance of showing up — even against larger competitors that rarely update their websites.",
+      },
+      {
+        type: "heading",
+        text: "What actually needs to be done?",
+      },
+      {
+        type: "paragraph",
+        text: "Google itself states that optimising for AI is fundamentally still SEO. You **don't need a special schema or an llms.txt file** to be quoted by AI. What sets you apart are four things:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Have original data and opinions.** Content that merely repeats what a hundred other websites have already written is hard to quote. Content that carries your own data, experience, or opinions — prices, work processes, real results, case studies — is far more likely to be picked by AI as a source.",
+          "**Answer questions directly.** Write the answer under a heading phrased as a question, for example “How much does a website for an MSME in Jogja cost?” and then answer clearly in the first sentence. AI looks for answers it can quote whole, not paragraphs that go around in circles.",
+          "**Make content easy to quote.** Use lists, tables, and numbers. A tidy structure is not just pleasant for humans to read — it is also pleasant for an AI engine assembling an answer to “read”.",
+          "**Look after your reputation beyond your website.** Consistent Google reviews, complete business directory profiles, and media coverage all signal to AI that your business is real and trustworthy. AI doesn't only read your website; it reads your entire digital footprint.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "The metrics are changing too",
+      },
+      {
+        type: "paragraph",
+        text: "If you used to track your ranking position on Google, there's a new metric now: **citation share** — how often your business is cited in AI answers. Since **31 August 2026**, Search Console has provided generative AI performance reports for AI Overviews and AI Mode. You can start seeing whether your content appears in AI answers, not just on results pages.",
+      },
+      {
+        type: "heading",
+        text: "Five first steps this week",
+      },
+      {
+        type: "paragraph",
+        text: "You don't need to overhaul your whole website to start. These five steps can be done this week:",
+      },
+      {
+        type: "list",
+        items: [
+          "Add a Q&A section to your services page, with questions your customers actually ask.",
+          "Put real numbers in your content — prices, turnaround times, number of completed projects.",
+          "Update one old article with the latest information, so it stays fresh in the eyes of Perplexity and other AI engines.",
+          "Tidy up your Google Business Profile and reply to every review, including the negative ones.",
+          "Make sure your name, address, and phone number are consistent across your website, social media, and business directories.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "GEO is not a replacement for SEO — it is its natural continuation.",
+      },
+      {
+        type: "paragraph",
+        text: "Businesses that already have good content and a consistent reputation are actually halfway there. They just need to make sure that content is written in a way machines can quote.",
+      },
+      {
+        type: "paragraph",
+        text: "And if you want to make sure your business website and content are ready for the AI search era — from page structure to content strategy — the Agats team can help prepare them. Because future customers won't find you on the second page of Google. They'll find you in ChatGPT's first answer.",
+      },
+    ],
+    bodyId: [
       {
         type: "paragraph",
         text: "Coba bayangkan pelanggan Anda berikutnya. Ia tidak membuka Google dan mengetik kata kunci. Ia membuka ChatGPT dan bertanya, \u201CRekomendasikan jasa fotografer pernikahan di Jogja yang bagus dan terjangkau.\u201D Atau, \u201CKopi susu gula aren terenak di Sleman, di mana?\u201D",
